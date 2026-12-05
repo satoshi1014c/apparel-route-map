@@ -295,7 +295,8 @@
   .cw.sw{user-select:none; -webkit-user-select:none}
 
   /* ---------- ✓ 配完済み：リストから消さずグレーアウト（長押しで戻す） ---------- */
-  .cw.done .card{background:#f1f5f9; box-shadow:none}
+  .cw.done .card{background:#f1f5f9; box-shadow:none; -webkit-touch-callout:none;
+    -webkit-user-select:none; user-select:none}
   .cw.done .card .nm{color:#64748b}
   .cw.done .card .ad,.cw.done .card .sm{color:#94a3b8}
   .cw.done .card .num{filter:grayscale(1); opacity:.55}
@@ -828,7 +829,7 @@
   <button id="undoBtn" type="button">元に戻す</button>
 </div>
 
-<script id="enc" type="application/json">{"v":1,"iv":"fBoKWUA2nqdHpBxn","ct":"IPwBkiU1KQHxSungg_fZAhEzB09E1vMk3kLh-WLPL-Hm6iU6e_OHJVuDd7d0N8UFKsqeFlbBVb-a-QWFZ8nD6FnPQby06NTlSB3yfaAJINEXHHcBddFdc5wwjUxAkIYrvuF4Prx0t2nwTqNBUN-S0JyRYBQkmp0tYijg_IkQioUo94SUs4QHcnwBtSEE0IHLJlYra5sDXvpjDgqO0LWlfTowWYkSNogOHIyibjCj4pKfhPZXyuMvve-nKCT87EcVPhBZEYDR_g92rMEKJwpxtqiGfNKpcZHx563T-GYHhkj98rOPCknGbZsz_1wMx44wnSd3dmmVEKb0KKh_rt3-P8UDEZJXZWcqM7pJ5K2RTkVHDPLcHEHGt0ohbi8XIGRV4zym5Hto3mKM1mO7isZOLgKE8386uqj7aIZSGLfmUnDsXnx5GDmDxVaD7Di0O18gIkaETaUklM45plwbJZtmhT2ulA2Uz7zGpwcsgvbuAbageJwMkDDRAF3U7Uwg8snqRqSjxSNO5rL0B1lxrBC0Xm43TfTFls5UA9XlEX4aT3NZfWHqD1eguDVAwwOh7THk56oRt12uc5kn9yT9AJpfOmfMYSg9yJnWXQf-Fkz7Tj4gMI2u7kzod1Xbm7917s0xAyv5ObsEO4crF-fXS5fDVXSTMVC1C9gYbvvWgPUdtLBKiwCr2ejhmL6iS9qJorEn0Fr10q3cCWOP4lxetoHiSuNy2nhRB4JwP_66q0gI6Yz6louX6DZh2ZBxM5WVw_3eejrT-3VwiB2RtqOhpbkRvDN_RA7iJcnmk22HVpH90yXDJOFgLnkrtahLS8Z-O-zrSvWIbJQw85TTImRf81DjKVojzkc6Lg45I2DpbhC4UtXAMSCDoJiLkPNjOUS7q5kfyoVuHzbFFWOcMbOWITy9RrQTV011GdvW86eRr3XimKlSzHgJptKBznp8cosGHMj2-hNOOTB3GqF8RxDLgREvdhJQW13i2KGAPj90sPy8ZjgElQ9olQQQtFTMfd4Mcdo0W5zOO_nTVsqlepJwEQtafgZTr723sy2OtB7TOuYATbkAkyV5MLs"}</script>
+<script id="enc" type="application/json">{"v":1,"iv":"C22gvwQFtsqBLMbR","ct":"I2ggeGRpPsUTwE0ja7YQlFp6OCt0KXGwxpPSeOp6q2VYgFt9Rd67Tor37IlQD_6Db7NTK1Da-DH1Fd7tjtStGtU01wvYgvvyY4kv2wHxKmpIIekXjknp0Kwme3VZJimE57rNByfzskUzNMWTlG-lq9tqtuVjkFfsqksTG5klUBD7rV3htt6GE5fP7edyVnVMAP9mzVwjSBpISNVKrVV7Bv7oapwWwYsc1eOaZLZlguGNyCrtMZFFIvtlsqzWF0Bdy_DSeJU1AT_mfMArsZX6d42tEiu8Bm7sIjDgHXMx1NFKZR-ddqK6kFf2qaYzns21oUqsQvXrk-Xjya521uizUlB3Jp_tWfCwYE9WIMzhSizIxxxX_cxdhtjZZBJJrD6UtkulN_Hkvmn9SIZAyw-Cd4TMPJhcqjPL70IUk2FcZJXTynTn3JtjQXaqFpwQitCq-3BUC1zVg17g1VuyTUKUjbX4sj3dDSy56oxz8AB9YBXoWXDAGVFkUQEElkSWNNtK9D288kz8PoystK08oKCeCxZOQIUvEE-YvKopNGftGSr0fzha7K1b7ByrjxVYUw8DSoGtqfn4oDxZc1HDv-VifkrLMo1lEKNg2Z-2NpC0VupHOrL07h6BFH000i7Cm-8WO7A8w3wOoXvRWIx_ncqiVxetTeyPZVhlNsGBu7Ls2a_9r1Eyf-J6XyoWtRdy0GKp9MWMYtyVhwCTa8X3kWaBiD7OE7LzC7Pij25p0kWGfTbTd1Z7MZdAoC6AXErjbDAmQpDJnLCDkOleWAQW75J4zIXaOXAkN7PQJoHYdv3dW4J1-vXZBcf4F4bAVViWizs40vawfFDf3yY9zL4x7YwRpDPcUAY6Y8t5EmcF7wNQA6pDyUuVKNdCE8p4QCKsBnPv3xaqotgvf1odD_VK8F3HDv0t9HolcTGKgSPhx99d2dp6f3xl_0XDlcb3204GWxmhKjWXkl1qxLxqjLZAmI4hOAEdmsUBPVlw6eplFjdYb9y6HvUGHriyrCfgO7VyBucLLufiFc7HMxU-ZAAJijderDd1JqMyQItUqs_bFtuNs-BR0aH1bMA"}</script>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
 (function(){
