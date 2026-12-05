@@ -184,6 +184,73 @@
   body.tab-list #list{flex:1 1 auto; min-height:0; padding-bottom:calc(12px + env(safe-area-inset-bottom))}
   #panelToggle{display:none !important}
 
+  /* ---------- 🗂 表示モード（🗺️ フルナビ版 ⇄ 📋 GODOOR簡素版） ---------- */
+  .gmbar{display:flex; gap:6px; margin-top:6px}
+  .gseg{flex:1 1 auto; display:flex; gap:3px; background:#1e293b; border:1px solid #334155; border-radius:999px; padding:3px}
+  .gseg button{flex:1 1 0; min-height:30px; border:0; border-radius:999px; background:transparent; color:#cbd5e1;
+    font-family:inherit; font-size:11px; font-weight:800; padding:0 4px; cursor:pointer; white-space:nowrap;
+    display:flex; align-items:center; justify-content:center; gap:3px}
+  #ordBar .gseg button{font-size:10.5px}
+  .gseg button.on{background:#f59e0b; color:#1c1917}
+  #ordBar .gseg button.on{background:#38bdf8; color:#082f49}
+  body:not(.gm-simple) #ordBar{display:none}
+  body.gm-simple #btOpt{display:none}
+  body.gm-simple #navAll{display:none}
+  body.gm-simple.gm-self #btLoad,
+  body.gm-simple.gm-self .depseg,
+  body.gm-simple.gm-self #modeBtn{display:none}
+  /* 📋 GODOOR簡素版のカード（順番・バケット・荷物・住所・コピー・メモ・🅿️） */
+  .card.gm{gap:8px; padding:9px 12px 11px}
+  .card.gm .body>.cargo{margin-left:0}
+  .card.gm .cplan .ctxt{font-size:13px; color:#0f172a}
+  .card.gm .cplan .cico .ci{width:34px; height:34px}
+  .card.gm .gmrow{display:flex; gap:6px; margin-top:7px; align-items:stretch}
+  .card.gm .gmcopy{flex:1 1 auto; min-height:54px; border:0; border-radius:12px; background:#ea580c; color:#fff;
+    font-family:inherit; font-size:15px; font-weight:900; letter-spacing:0; cursor:pointer;
+    box-shadow:0 3px 0 #c2410c; display:flex; align-items:center; justify-content:center; gap:6px;
+    line-height:1.2; white-space:nowrap}
+  .card.gm .gmcopy:active{transform:translateY(1px); box-shadow:0 1px 0 #c2410c}
+  .card.gm .gmtel{align-self:flex-start; display:inline-flex; align-items:center; gap:5px; margin-top:7px;
+    min-height:36px; border-radius:999px; border:1.5px solid #cbd5e1; background:#fff; color:#1d4ed8;
+    font-family:inherit; font-size:12px; font-weight:800; padding:0 12px; text-decoration:none;
+    font-variant-numeric:tabular-nums; white-space:nowrap}
+  .card.gm .gmmemo{margin-top:7px; display:flex; gap:5px; align-items:stretch}
+  .card.gm .gmmemo textarea{flex:1 1 auto; min-width:0; border:1.5px solid #cbd5e1; border-radius:10px;
+    padding:6px 8px; font-family:inherit; font-size:12px; line-height:1.4; resize:none; height:46px; -webkit-appearance:none}
+  .card.gm .gmmemo textarea::placeholder{color:#94a3b8}
+  .card.gm .gmmemo button{flex:0 0 auto; border:0; border-radius:10px; background:#0f172a; color:#fff;
+    font-family:inherit; font-size:11px; font-weight:800; padding:0 10px; cursor:pointer}
+  .card.gm .gmmemo button:disabled{opacity:.5}
+  .card.gm .gmpark{margin-top:6px; width:100%; min-height:42px; border:1.5px solid #93c5fd; border-radius:10px;
+    background:#eff6ff; color:#1d4ed8; font-family:inherit; font-size:12.5px; font-weight:800; cursor:pointer}
+  .card.gm .gmpark.on{background:#dbeafe}
+  /* 部屋番号は荷降ろしのときに一番見たいので大きいバッジで */
+  .card.gm .groom{display:inline-flex; align-items:center; gap:6px; margin-top:6px; background:#fff7ed;
+    border:2px solid #ea580c; border-radius:9px; padding:2px 10px 3px}
+  .card.gm .groom i{font-style:normal; font-size:10px; font-weight:900; color:#9a3412; letter-spacing:.08em}
+  .card.gm .groom b{font-size:23px; font-weight:900; color:#c2410c; line-height:1; letter-spacing:-.5px;
+    font-variant-numeric:tabular-nums}
+  .cw.gmdone .card .groom{opacity:.75}
+  /* ✓ コピー済み：配完グレーと同じ見た目（長押しで戻す） */
+  .cw.gmdone .card{background:#f1f5f9; box-shadow:none; -webkit-touch-callout:none}
+  .cw.gmdone .card .nm{color:#64748b}
+  .cw.gmdone .card .ad{color:#94a3b8}
+  .cw.gmdone .card .num{filter:grayscale(1); opacity:.55}
+  .cw.gmdone .card .bd2{opacity:.6}
+  .cw.gmdone .card .cargoi{opacity:.6}
+  .cw.gmdone .card .gmcopy{background:#cbd5e1; color:#475569; box-shadow:none}
+  .cw.gmdone .card .gmmemo textarea,.cw.gmdone .card .gmpark{opacity:.8}
+  .card .lpsm2{font-size:10.5px; font-weight:800; color:#94a3b8}
+  /* ✅ リスト下部の「すべて終わった」 */
+  .gmfoot{margin:14px 12px 22px; text-align:center}
+  .gmfoot .gmsum{font-size:11.5px; font-weight:800; color:#475569; margin-bottom:8px}
+  .gmfoot .gmsub{font-size:10.5px; font-weight:700; color:#64748b; margin-top:8px}
+  .gmfoot button.gmfinish{width:100%; min-height:54px; border:0; border-radius:13px; background:#0f172a; color:#fff;
+    font-family:inherit; font-size:14px; font-weight:900; line-height:1.3; padding:6px 8px; cursor:pointer;
+    box-shadow:0 3px 0 #020617}
+  .gmfoot button.gmfinish.armed{background:#b91c1c; box-shadow:0 3px 0 #7f1d1d; animation:wpulse 1s ease-in-out infinite}
+  .gmfoot.all .gmsum{color:#15803d}
+
   /* 🎉 全件配達完了カード */
   #allDone{margin:10px 12px 4px; padding:16px 14px 14px; border-radius:16px; text-align:center;
     background:linear-gradient(160deg,#ecfdf5,#f0fdf4 55%,#fffbeb); border:2px solid #34d399;
@@ -488,6 +555,33 @@
     padding:8px 12px; font-size:12px; font-weight:800; margin-top:12px}
   #nearCard .bd b{font-size:26px; font-variant-numeric:tabular-nums; line-height:1}
   #nearCard .bd i{font-style:normal; margin-left:auto; font-size:11px; opacity:.9}
+  /* 🏢 同じマンションで部屋違いが複数あるとき：まとめて荷降ろし */
+  #nearCard .gbld{display:flex; align-items:center; gap:7px; margin-top:9px; background:#fef2f2;
+    border:2px solid #f87171; color:#991b1b; border-radius:11px; padding:7px 10px;
+    font-size:13.5px; font-weight:900; line-height:1.3}
+  #nearCard .gbld[hidden]{display:none}
+  #nearCard .gbld b{color:#b91c1c; font-size:15px}
+  #nearCard .gunit{background:#fff; border:1.5px solid #fcd34d; border-radius:12px;
+    padding:7px 9px 8px; margin-top:8px}
+  #nearCard .gunit .uh{display:flex; align-items:center; gap:7px}
+  #nearCard .gunit .usq{flex:0 0 auto; width:24px; height:24px; border-radius:50%; background:#f59e0b;
+    color:#1c1917; font-size:12px; font-weight:900; display:flex; align-items:center;
+    justify-content:center; font-variant-numeric:tabular-nums}
+  #nearCard .gunit .uroom{display:flex; align-items:center; gap:5px; border:2px solid #ea580c;
+    border-radius:9px; padding:2px 8px 3px; background:#fffbeb}
+  #nearCard .gunit .uroom i{font-style:normal; font-size:10px; font-weight:900; color:#9a3412; letter-spacing:.08em}
+  #nearCard .gunit .uroom b{font-size:26px; font-weight:900; color:#c2410c; line-height:.95;
+    letter-spacing:-.5px; font-variant-numeric:tabular-nums}
+  #nearCard .gunit .ubd{margin-left:auto; background:#ea580c; color:#fff; border-radius:8px;
+    padding:3px 8px; font-size:11px; font-weight:900; white-space:nowrap}
+  #nearCard .gunit .ubd b{font-size:16px; font-variant-numeric:tabular-nums; margin-left:3px}
+  #nearCard .gunit .unm{font-size:14.5px; font-weight:900; color:#7c2d12; margin-top:4px; line-height:1.25}
+  #nearCard .gunit .ucargo{margin-top:5px}
+  #nearCard .gunit .ucargo .ctxt{font-size:12.5px; font-weight:900; color:#7c2d12}
+  #nearCard .gunit .ucargo .ci{width:38px; height:38px}
+  #nearCard .gunit .umemo{margin-top:5px; font-size:11.5px; font-weight:800; color:#78350f;
+    background:#fffbeb; border:1px dashed #fcd34d; border-radius:8px; padding:4px 7px; line-height:1.4}
+  #nearCard .gunit .unote{margin-top:5px; font-size:11.5px; font-weight:800; color:#b91c1c}
   /* 到着時に車から降りる瞬間に分かるよう、荷物のイラストを大きく出す */
   #nearCard{max-height:calc(100% - 6px); overflow-y:auto; overscroll-behavior:contain}
   #nearCard .nitems{display:flex; flex-direction:column; gap:5px; margin-top:10px}
@@ -680,6 +774,19 @@
       <button class="icbtn" id="btScan" type="button" title="写真から配送リストを読み取る" aria-label="写真から配送リストを読み取る">📷</button>
       <button class="icbtn" id="btOpt" type="button" title="順番を最適化しなおす" aria-label="順番を最適化しなおす">↻</button>
     </div>
+    <div class="gmbar">
+      <div class="gseg" role="group" aria-label="表示モード">
+        <button type="button" id="gmFull" aria-pressed="true" title="地図・ナビ・配完・到着ポップアップまで全部">🗺️ フル版</button>
+        <button type="button" id="gmSimple" aria-pressed="false" title="GODOORに貼るだけの簡素版（住所コピー・荷降ろし・メモ）">📋 GODOOR簡素版</button>
+      </div>
+    </div>
+    <div class="gmbar" id="ordBar">
+      <div class="gseg" role="group" aria-label="順序の決め方">
+        <button type="button" id="ordMan" aria-pressed="true" title="マニュアル：紙の伝票のままの順（↑↓ で並べ替え・載せサポートは省略）">✋ マニュアル</button>
+        <button type="button" id="ordNear" aria-pressed="false" title="近くから：近い順の一筆書きに並べ替えて、📦 載せサポートを開きます">📍 近くから</button>
+        <button type="button" id="ordFar" aria-pressed="false" title="遠くから：遠い順の一筆書きに並べ替えて、📦 載せサポートを開きます">🚀 遠くから</button>
+      </div>
+    </div>
     <input type="file" id="scanFile" accept="image/*" multiple hidden>
   </header>
 
@@ -765,17 +872,21 @@
 <div id="scanOv"><div><div class="sp"></div><div class="t" id="scanMsg">伝票を読み取っています…</div><div class="s" id="scanSub"></div></div></div>
 <div id="nearWrap">
   <div id="nearCard" role="dialog" aria-modal="true" aria-label="近くの配達先の確認">
-    <div class="h">
+    <div class="h" id="ncHead">
       <div class="sq" id="ncSeq">1</div>
       <div class="nm" id="ncNm"></div>
     </div>
+    <div class="gbld" id="ncBld" hidden></div>
     <div class="ad" id="ncAd"></div>
-    <div class="room" id="ncRoom" hidden><i>部屋</i><b id="ncRoomNo"></b></div>
-    <div class="bd"><span>バケット</span><b id="ncBd">-</b><i>荷物番号</i></div>
-    <div class="nitems" id="ncItems"></div>
-    <div class="nt" id="ncNote" hidden></div>
-    <div class="pk" id="ncPark" hidden></div>
-    <div class="msg">伝票と荷物番号と部屋番号をご確認ください</div>
+    <div id="ncOne">
+      <div class="room" id="ncRoom" hidden><i>部屋</i><b id="ncRoomNo"></b></div>
+      <div class="bd"><span>バケット</span><b id="ncBd">-</b><i>荷物番号</i></div>
+      <div class="nitems" id="ncItems"></div>
+      <div class="nt" id="ncNote" hidden></div>
+      <div class="pk" id="ncPark" hidden></div>
+    </div>
+    <div id="ncGroup" hidden></div>
+    <div class="msg" id="ncMsg">伝票と荷物番号と部屋番号をご確認ください</div>
     <div class="btns">
       <button id="ncOk" type="button" class="go">🅿️ 駐車位置に到着・確認しました</button>
     </div>
@@ -829,7 +940,7 @@
   <button id="undoBtn" type="button">元に戻す</button>
 </div>
 
-<script id="enc" type="application/json">{"v":1,"iv":"C22gvwQFtsqBLMbR","ct":"I2ggeGRpPsUTwE0ja7YQlFp6OCt0KXGwxpPSeOp6q2VYgFt9Rd67Tor37IlQD_6Db7NTK1Da-DH1Fd7tjtStGtU01wvYgvvyY4kv2wHxKmpIIekXjknp0Kwme3VZJimE57rNByfzskUzNMWTlG-lq9tqtuVjkFfsqksTG5klUBD7rV3htt6GE5fP7edyVnVMAP9mzVwjSBpISNVKrVV7Bv7oapwWwYsc1eOaZLZlguGNyCrtMZFFIvtlsqzWF0Bdy_DSeJU1AT_mfMArsZX6d42tEiu8Bm7sIjDgHXMx1NFKZR-ddqK6kFf2qaYzns21oUqsQvXrk-Xjya521uizUlB3Jp_tWfCwYE9WIMzhSizIxxxX_cxdhtjZZBJJrD6UtkulN_Hkvmn9SIZAyw-Cd4TMPJhcqjPL70IUk2FcZJXTynTn3JtjQXaqFpwQitCq-3BUC1zVg17g1VuyTUKUjbX4sj3dDSy56oxz8AB9YBXoWXDAGVFkUQEElkSWNNtK9D288kz8PoystK08oKCeCxZOQIUvEE-YvKopNGftGSr0fzha7K1b7ByrjxVYUw8DSoGtqfn4oDxZc1HDv-VifkrLMo1lEKNg2Z-2NpC0VupHOrL07h6BFH000i7Cm-8WO7A8w3wOoXvRWIx_ncqiVxetTeyPZVhlNsGBu7Ls2a_9r1Eyf-J6XyoWtRdy0GKp9MWMYtyVhwCTa8X3kWaBiD7OE7LzC7Pij25p0kWGfTbTd1Z7MZdAoC6AXErjbDAmQpDJnLCDkOleWAQW75J4zIXaOXAkN7PQJoHYdv3dW4J1-vXZBcf4F4bAVViWizs40vawfFDf3yY9zL4x7YwRpDPcUAY6Y8t5EmcF7wNQA6pDyUuVKNdCE8p4QCKsBnPv3xaqotgvf1odD_VK8F3HDv0t9HolcTGKgSPhx99d2dp6f3xl_0XDlcb3204GWxmhKjWXkl1qxLxqjLZAmI4hOAEdmsUBPVlw6eplFjdYb9y6HvUGHriyrCfgO7VyBucLLufiFc7HMxU-ZAAJijderDd1JqMyQItUqs_bFtuNs-BR0aH1bMA"}</script>
+<script id="enc" type="application/json">{"v":1,"iv":"Q5Ase9xWM-7FAdFl","ct":"osbfc8G6HDdHJvfA_GHBORAk4KsACS-a2MFlqBvqOEVBL-rXH77MOA3_jj35t7Mtl6viI5V1hV9t7vmSBteBbfPf5cGPXhgkVm3cJ28LmQDfR_bK0pjD-H_m1ywchNwf9d_dHHl4je5KrK-_PW-v0kw1eJiaaIt5HJPUKWTmZWNS3CEOBtkk8W6j0UbtBd2q7c-l2TbZUL9eBjxLCWcleQay5u8uS2cSoQ3Mvip7NAc24-XfpJBYEzoUqTFytEgX9K16gRzxTFxDLZCoqG8lV7NG2m14iCQPQAkPMe7PD-PGzSSza2jO1ZcZUcLjQDN1PYP5EgV03AAVp0rxZtPZa_VYJakyb9tJdyer03bl6_5tuVaYLIOtjGhly5bk16OX3Yc9Ta39Q9NOd8PoCjAqf4l2sH3nY4MyhwlHJC_46tQsZLWg6Y0Ns9X46QY56OmPJwkZ8k_7Ru-Cm5LnITo-NDuW9uVc2bUCJVHDUL849FVAwavhaIWhuNMBi6abc3bMuvIB-Wp6B5g5gv-KZHHMIpaOfXwszAuTsAtV1oUzDi-jKh0TVb6erLbzc7We_8z2IxaSXE59-92jakmmcmLQVwfCDDNY5nGIvmjFd6slb27NtDR5bwwoSjrm3jnZx73Qul5C7eDLo4eSnazvWci65NBX5bfrhCPBmJyR3xPQkP874ewbJ4otAAuIi-fjbEEkREKL6R8og4B5W_Ii9gTylpm1ynB1_TNq43tOL86JNnTS6rYy7zmIA31GmkKBCTfgmdZX6kdH4aQloPBHxa7x9zdyNPiGAfWSMO8ehp9lJvWTRqVfcpb-WH1CyyF2-XkX0IQAvT4Qp65U9is7sgC2IpzFY2csBa9Z2LbTWXFzhv1D8AsALwfKw_bc6jIEBmg2Qd0mJzP_lo0chT27CogXUGBt_AO3_aDy6DjH8nk95bMTsVlX4eHxJCRE4vnBZFsd69I3xOUtWPfDfbMKGZRLt6pF-xvZFH3r6MtHHjBsrnidFNeaG5H0WlzNvc2l7FAWFNfW7bzet1juc1mc4T5KXnYcPAfEXaxargsW9SpnpPnUkf6im1E"}</script>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
 (function(){
@@ -1050,6 +1161,7 @@ function boot(payload, pd, badPartner, bootNote){
   if (!st.near || typeof st.near !== 'object') st.near = {};
   if (!st.del || typeof st.del !== 'object') st.del = {};
   if (!st.off || typeof st.off !== 'object') st.off = {};
+  if (!st.gcopy || typeof st.gcopy !== 'object') st.gcopy = {};   // 📋 GODOOR簡素版：住所コピー済み
   if (typeof st.manual !== 'boolean') st.manual = false;      // 手で ↑↓・≡ で並べた順か
   if (!Array.isArray(st.autoSig)) st.autoSig = null;          // 最後に自動で並べた順（起動時の上書き判定）
   if (typeof st.panel !== 'string') st.panel = 'peek';
@@ -1060,10 +1172,61 @@ function boot(payload, pd, badPartner, bootNote){
     scheduleListSave();            // ☁️ 配完・順番・削除の変化をドライブの固定1エントリへ（暗号化）
   }
 
+  // ---------- 🗂 表示モード（🗺️ フルナビ版 ⇄ 📋 GODOOR簡素版） ----------
+  //  モードは「この端末の好み」なので便の状態（DAYKEY）とは別に持つ。
+  //  便が終わってリストを削除しても、モードの設定だけは残る。
+  //    gm  : 'full'（今までの全部） | 'simple'（GODOOR簡素版）
+  //    ord : 'manual'（紙の伝票のままの順・載せサポート省略） | 'near'（近くから） | 'far'（遠くから）
+  var GMKEY = 'ui_mode_v1';
+  var GM = {gm: 'full', ord: 'manual'};
+  try {
+    var gpref = JSON.parse(localStorage.getItem(GMKEY) || 'null');
+    if (gpref && gpref.gm === 'simple') GM.gm = 'simple';
+    if (gpref && (gpref.ord === 'near' || gpref.ord === 'far')) GM.ord = gpref.ord;
+    else if (gpref && gpref.ord === 'auto') GM.ord = 'near';     // 旧名
+  } catch(e){}
+  function gmSavePref(){
+    try { localStorage.setItem(GMKEY, JSON.stringify({gm: GM.gm, ord: GM.ord})); } catch(e){}
+  }
+  function isSimple(){ return GM.gm === 'simple'; }
+  function isSelfOrder(){ return GM.ord === 'manual'; }
+  function isCopied(s){ return !!st.gcopy[s.seq]; }
+  function nCopied(){ return shown().filter(isCopied).length; }
+  // 📋 GODOOR簡素版「自分で決める（紙の順）」のあいだは、勝手に最適順へ並べ替えない。
+  //  （自動の組み直しは boot・店舗切替・店に戻る・🅿️更新のときにも走るので、そこも止める）
+  function autoOrderAllowed(){ return !(isSimple() && isSelfOrder()); }
+  // 紙の伝票のままの順番（STOPS の元の seq 昇順）
+  function applyPaperOrder(){
+    st.order = STOPS.slice().sort(function(a, b){ return a.seq - b.seq; }).map(function(s){ return s.seq; });
+    st.manual = false;
+    save();
+  }
+  // 画面（body のクラス・切替ボタン）を今のモードに合わせる
+  function applyGm(forceList){
+    var simple = isSimple();
+    document.body.classList.toggle('gm-simple', simple);
+    document.body.classList.toggle('gm-self', simple && isSelfOrder());
+    var f = document.getElementById('gmFull'), sp = document.getElementById('gmSimple');
+    if (f){ f.classList.toggle('on', !simple); f.setAttribute('aria-pressed', simple ? 'false' : 'true'); }
+    if (sp){ sp.classList.toggle('on', simple); sp.setAttribute('aria-pressed', simple ? 'true' : 'false'); }
+    var a = document.getElementById('ordMan'), b = document.getElementById('ordNear'), c = document.getElementById('ordFar');
+    var setOn = function(el, on){ if (el){ el.classList.toggle('on', on); el.setAttribute('aria-pressed', on ? 'true' : 'false'); } };
+    setOn(a, isSelfOrder());
+    setOn(b, GM.ord === 'near');
+    setOn(c, GM.ord === 'far');
+    var ld = document.getElementById('btLoad');
+    if (ld) ld.textContent = simple ? '📦 載せサポート' : '📦 載せアシスト';
+    var sb = document.getElementById('btScan2');
+    if (sb) sb.textContent = simple ? '📷 写真から配送リストを読む'
+                                    : '📷 写真から配送リストを読む（自動で並べ替え）';
+    if (forceList || simple) setTab('list');   // 簡素版はリストだけで完結する
+  }
+
   var bySeq = {};
   STOPS.forEach(function(s){ bySeq[s.seq] = s; });
   Object.keys(st.del).forEach(function(k){ if (!bySeq[k]) delete st.del[k]; });
   Object.keys(st.off).forEach(function(k){ if (!bySeq[k]) delete st.off[k]; });
+  Object.keys(st.gcopy).forEach(function(k){ if (!bySeq[k]) delete st.gcopy[k]; });
   function orderAll(){ return st.order.map(function(q){ return bySeq[q]; }).filter(Boolean); }
   function isDel(s){ return !!st.del[s.seq]; }
   // 👥 相方の担当にした（自分は行かない）お宅
@@ -1560,7 +1723,7 @@ function boot(payload, pd, badPartner, bootNote){
     var nx = nextStore();
     setStore(nx);
     saveStorePref(true);
-    optimize();
+    if (autoOrderAllowed()) optimize();
     draw();
     refreshLocalRecords(true);     // 店舗が変わると匿名キーも変わる（他店の🅿️は復元しない）
     toast(msg || ('出発点：' + nx.short + '（タップで切替）'));
@@ -1660,7 +1823,7 @@ function boot(payload, pd, badPartner, bootNote){
     lastNavSig = sig;
     renderList();
     if (shSeq != null) openSheet(shSeq);
-    if (reorder) optimize();      // 🅿️の駐車位置が入ったら星座順を組み直す
+    if (reorder && autoOrderAllowed()) optimize();      // 🅿️の駐車位置が入ったら星座順を組み直す
     if (map) draw(true);
   }
   // 住所から部屋番号を抜き出す（「プリヤン大力301」「207号室」「207号室南様方」など）
@@ -1698,32 +1861,83 @@ function boot(payload, pd, badPartner, bootNote){
     return esc(a);
   }
   var nearSeq = null;
+  var nearUnits = [];        // 到着ポップアップに出す全件（同じ建物の部屋違いを含む）
+  // 🏢 同じマンション（同じ番地／ほぼ同じ座標）の部屋違いかどうか
+  function sameMansion(a, b){
+    if (a.seq === b.seq) return true;
+    var ba = blockKey(a.addr), bb = blockKey(b.addr);
+    if (ba && bb && ba.length >= 8 && ba === bb) return true;
+    return havDist({lat: +a.lat, lon: +a.lon}, {lat: +b.lat, lon: +b.lon}) <= 18;
+  }
+  // 到着ポップアップにまとめて出すお宅（メイン＋同じマンションの未配達・未確認）
+  function nearGroupOf(s){
+    var out = [s];
+    ordered().forEach(function(x){
+      if (x.seq === s.seq || isDone(x) || st.near[x.seq]) return;
+      if (sameMansion(s, x)) out.push(x);
+    });
+    return out;
+  }
   function showNear(s){
-    if (nearSeq === s.seq) return;
+    if (nearSeq === s.seq && nearUnits.length) return;
+    var grp = nearGroupOf(s), multi = grp.length > 1;
     nearSeq = s.seq;
+    nearUnits = grp;
+    var rm = splitRoom(s.addr);
+    document.getElementById('ncHead').hidden = multi;
+    var bld = document.getElementById('ncBld');
+    bld.hidden = !multi;
+    bld.innerHTML = '🏢 同じマンションに <b>' + grp.length + '件</b> あります！';
     document.getElementById('ncSeq').textContent = numOf(s);
     document.getElementById('ncNm').textContent = s.name + ' 様';
-    var rm = splitRoom(s.addr);
     document.getElementById('ncAd').innerHTML = addrHtml(s.addr, rm);
-    var rmRow = document.getElementById('ncRoom');
-    if (rm){ rmRow.hidden = false; document.getElementById('ncRoomNo').textContent = rm.room; }
-    else { rmRow.hidden = true; document.getElementById('ncRoomNo').textContent = ''; }
-    document.getElementById('ncBd').textContent = s.bucket || '-';
-    // 車から降りて荷物を出す瞬間に、絵で一目で分かるように荷物のイラストを大きく出す
-    var ni = document.getElementById('ncItems'), items = (s.items || []);
-    ni.innerHTML = '<div class="cplan">' + cargoPlanHtml(items) + '</div>';
-    ni.hidden = !items.length;
-    var nt = document.getElementById('ncNote');
-    if (s.note){ nt.hidden = false; nt.textContent = '⚠ ' + s.note; }
-    else { nt.hidden = true; nt.textContent = ''; }
-    var pk = document.getElementById('ncPark');
-    if (parkUsable(s)){ pk.hidden = false; pk.textContent = '🅿️ 前回のドライバーが駐車した位置にご案内します'; }
-    else { pk.hidden = true; pk.textContent = ''; }
+    document.getElementById('ncOne').hidden = multi;
+    var gbox = document.getElementById('ncGroup');
+    gbox.hidden = !multi;
+    if (multi){
+      // 部屋番号・お名前・バケット・荷物（種別と個数）・メモを1件ずつ並べて、一度に把握できるようにする
+      gbox.innerHTML = grp.map(function(u){
+        var urm = splitRoom(u.addr), it = (u.items || []), mem = memoFor(u);
+        return '<div class="gunit" data-gseq="' + u.seq + '">' +
+          '<div class="uh">' +
+            '<div class="usq">' + numOf(u) + '</div>' +
+            (urm ? '<div class="uroom"><i>部屋</i><b>' + esc(urm.room) + '</b></div>' : '') +
+            '<div class="ubd">バケット<b>' + esc(u.bucket || '-') + '</b></div>' +
+          '</div>' +
+          '<div class="unm">' + esc(u.name) + ' 様' +
+            (urm && urm.build ? '　<span style="font-size:11.5px;color:#a16207">' + esc(urm.build) + '</span>' : '') + '</div>' +
+          (it.length ? '<div class="ucargo"><div class="cplan">' + cargoPlanHtml(it) + '</div></div>' : '') +
+          (mem && mem.memo ? '<div class="umemo">📝 ' + esc(mem.memo) + '</div>' : '') +
+          (u.note ? '<div class="unote">⚠ ' + esc(u.note) + '</div>' : '') +
+          '</div>';
+      }).join('');
+      document.getElementById('ncMsg').textContent = 'お部屋ごとに、荷物・バケット・部屋番号をご確認ください';
+      document.getElementById('ncOk').textContent = '🅿️ 駐車位置に到着・' + grp.length + '件まとめて確認しました';
+    } else {
+      gbox.innerHTML = '';
+      document.getElementById('ncMsg').textContent = '伝票と荷物番号と部屋番号をご確認ください';
+      document.getElementById('ncOk').textContent = '🅿️ 駐車位置に到着・確認しました';
+      var rmRow = document.getElementById('ncRoom');
+      if (rm){ rmRow.hidden = false; document.getElementById('ncRoomNo').textContent = rm.room; }
+      else { rmRow.hidden = true; document.getElementById('ncRoomNo').textContent = ''; }
+      document.getElementById('ncBd').textContent = s.bucket || '-';
+      // 車から降りて荷物を出す瞬間に、絵で一目で分かるように荷物のイラストを大きく出す
+      var ni = document.getElementById('ncItems'), items = (s.items || []);
+      ni.innerHTML = '<div class="cplan">' + cargoPlanHtml(items) + '</div>';
+      ni.hidden = !items.length;
+      var nt = document.getElementById('ncNote');
+      if (s.note){ nt.hidden = false; nt.textContent = '⚠ ' + s.note; }
+      else { nt.hidden = true; nt.textContent = ''; }
+      var pk = document.getElementById('ncPark');
+      if (parkUsable(s)){ pk.hidden = false; pk.textContent = '🅿️ 前回のドライバーが駐車した位置にご案内します'; }
+      else { pk.hidden = true; pk.textContent = ''; }
+    }
     document.getElementById('nearWrap').classList.add('on');
   }
   function hideNear(){
     document.getElementById('nearWrap').classList.remove('on');
     nearSeq = null;
+    nearUnits = [];
   }
   function dismissNear(seq){
     st.near[seq] = true;
@@ -1777,10 +1991,25 @@ function boot(payload, pd, badPartner, bootNote){
     if (!s){ hideNear(); return; }
     if (!CRYPT_OK){ toast('この端末では暗号化保存を使えません'); return; }
     var fix = lastFix || (mePos ? {lat: mePos.lat, lon: mePos.lon} : null);
+    var units = nearUnits.length ? nearUnits.slice() : [s];
     if (!fix){ hideNear(); recordParkHere(s); return; }
     hideNear();
-    savePark(s, fix, '🅿️ 駐車位置に到着・記録しました', function(){ toast('記録をやめました'); },
-      function(){ dismissNear(s.seq); });
+    if (units.length <= 1){
+      savePark(s, fix, '🅿️ 駐車位置に到着・記録しました', function(){ toast('記録をやめました'); },
+        function(){ dismissNear(s.seq); });
+      return;
+    }
+    // 🏢 同じマンションの複数件：同じ駐車位置を全件に記録して、まとめて確認済みにする
+    var chain = Promise.resolve();
+    units.forEach(function(u){
+      chain = chain.then(function(){ return recordPositions(u, fix, null, true); });
+    });
+    chain.then(function(){
+      units.forEach(function(u){ if (bySeq[u.seq]) st.near[u.seq] = true; });
+      save();
+      toast('🅿️ 駐車位置に到着・' + units.length + '件まとめて確認しました');
+      draw(true);
+    });
   }
 
   // 🅿️ を押した場所がお届け先の住所から 300m 以上離れていたら、お客様の取り違え防止に確認する
@@ -3068,8 +3297,74 @@ function boot(payload, pd, badPartner, bootNote){
     return 'https://www.google.com/maps/dir/?api=1&travelmode=driving&origin=' +
       from.lat + ',' + from.lon + '&destination=' + DATA.store.lat + ',' + DATA.store.lon;
   }
+  // ---------- 📋 GODOOR簡素版のカード ----------
+  //  GODOORに貼るだけの超簡素表示。残すのは
+  //   「順番・バケット番号・荷物の種別と個数（荷降ろし）・建物名/部屋番号・大きい住所コピー・現地メモ・🅿️」
+  //  配完ボタンと個別のナビ（Googleマップ/Yahoo/外観）は GODOOR に任せるので出さない。
+  function gmCardHtml(s, num, oi, nOpen){
+    var done = isDone(s), copied = isCopied(s);
+    var rm = splitRoom(s.addr);
+    var mem = memoFor(s);
+    var cls = 'cw gm' + (done ? ' done' : '') + (copied ? ' gmdone' : '');
+    var stateTxt = done ? '✓ 配完済／長押しで戻す' : (copied ? '✓ コピー済／長押しで戻す' : '');
+    return '<div class="' + cls + '" data-seq="' + s.seq + '">' +
+      '<div class="cdel" aria-hidden="true"><span class="ic">🗑️</span>削除</div>' +
+      '<div class="card gm' + (done ? ' done' : '') + (copied ? ' gmdone' : '') + '" data-seq="' + s.seq + '">' +
+      (isSelfOrder() ? '<div class="dh" data-drag="' + s.seq + '" role="button" aria-label="ドラッグして並び替え" title="≡ 上下にドラッグして並び替え">≡</div>' : '') +
+      '<div class="num" style="background:' + seqColor(num - 1, numTotal()) + '">' + num + '</div>' +
+      '<div class="bd2"><i>バケット</i><b>' + esc(s.bucket) + '</b></div>' +
+      '<div class="body">' +
+        '<div class="l1"><span class="nm">' + esc(s.name) + ' 様</span></div>' +
+        '<div class="ad">' + addrHtml(s.addr, rm) + '</div>' +
+        (rm ? '<div class="groom"><i>部屋</i><b>' + esc(rm.room) + '</b></div>' : '') +
+        cargoBox(s, 'list') +
+        '<div class="gmrow">' +
+          '<button class="gmcopy" type="button" data-gmcopy="' + s.seq + '">' +
+            (copied ? '✓ コピー済（もう一度押す）' : '📋 住所コピー') + '</button>' +
+        '</div>' +
+        '<button class="gmpark' + (s.park ? ' on' : '') + '" type="button" data-park="' + s.seq + '">' +
+          (s.park ? '🅿️ 停めた所（更新）' : '🅿️ ココに停めた') + '</button>' +
+        '<div class="gmmemo">' +
+          '<textarea data-gmmemo="' + s.seq + '" placeholder="📝 メモ（例：3号棟の入口は公園側）">' +
+            esc(mem && mem.memo ? mem.memo : '') + '</textarea>' +
+          '<button type="button" data-gmmemo-save="' + s.seq + '">🔒 保存</button>' +
+        '</div>' +
+        '<a class="gmtel" href="tel:' + esc(s.tel) + '">📞 ' + esc(s.tel) + '</a>' +
+        (s.note ? '<div class="' + noteCls(s.note) + '">⚠ ' + esc(s.note) + '</div>' : '') +
+        (stateTxt ? '<div class="lpsm2">' + stateTxt + '</div>' : '') +
+      '</div>' +
+      '<div class="ord">' +
+        '<button class="up" type="button" data-move="' + s.seq + '" data-dir="-1" aria-label="上に移動" title="1つ上へ"' + (oi <= 0 ? ' disabled' : '') + '>↑</button>' +
+        '<button class="dn" type="button" data-move="' + s.seq + '" data-dir="1" aria-label="下に移動" title="1つ下へ"' + (oi === nOpen - 1 ? ' disabled' : '') + '>↓</button>' +
+      '</div>' +
+      '</div></div>';
+  }
+  // コピー済みの見た目だけを、リストを作り直さずに変える（入力中のメモを消さないため）
+  function gmPaintCard(seq){
+    var cw = document.querySelector('#list .cw[data-seq="' + seq + '"]');
+    if (!cw) return;
+    var on = !!st.gcopy[seq];
+    cw.classList.toggle('gmdone', on);
+    var card = cw.querySelector('.card');
+    if (card) card.classList.toggle('gmdone', on);
+    var b = cw.querySelector('[data-gmcopy]');
+    if (b) b.textContent = on ? '✓ コピー済（もう一度押す）' : '📋 住所コピー';
+    var lp = cw.querySelector('.lpsm2');
+    if (lp) lp.textContent = on ? '✓ コピー済／長押しで戻す' : '';
+    else if (on && card){
+      var body = card.querySelector('.body');
+      if (body){
+        var d = document.createElement('div');
+        d.className = 'lpsm2';
+        d.textContent = '✓ コピー済／長押しで戻す';
+        body.appendChild(d);
+      }
+    }
+  }
+
   function renderList(){
     var box = document.getElementById('list'), html = '', list = shown(), openNow = openList();
+    var simple = isSimple();
     var nm = numMap(), ntot = numTotal();
     var firstOpen = openNow.length ? openNow[0].seq : null;
     var keepTop = box.scrollTop;
@@ -3101,6 +3396,7 @@ function boot(payload, pd, badPartner, bootNote){
     list.forEach(function(s, idx){
       var num = nm[s.seq] || (idx + 1);            // 🧭 配完・削除しても繰り上がらない元の番号
       var oi = openNow.indexOf(s);
+      if (simple){ html += gmCardHtml(s, num, oi, openNow.length); return; }
       if (isDone(s)){
         // ✓ 配完済み：リストから消さず、グレーアウトで残す（長押しで戻せる）
         html += '<div class="cw done" data-seq="' + s.seq + '">' +
@@ -3168,6 +3464,18 @@ function boot(payload, pd, badPartner, bootNote){
           '</div></div></div>';
       });
     }
+    // 📋 GODOOR簡素版：リスト下部に「すべて終わった」（2回タップで削除）
+    //  ☁️ 消すのはリストだけ。🅿️駐車位置・📝メモは端末にもドライブにも残る。
+    if (simple && openNow.length > 0){
+      var gcp = nCopied(), gtot = list.length, gall = !!(gtot && gcp >= gtot);
+      html += '<div class="gmfoot' + (gall ? ' all' : '') + '" id="gmFoot">' +
+        '<div class="gmsum" id="gmFootSum">📋 住所コピー ' + gcp + ' / ' + gtot + '件' +
+          (gall ? '（ぜんぶコピー済み）' : '') + '</div>' +
+        '<button class="gmfinish" id="gmFinish" type="button" data-finish="1">' +
+          '✅ すべて終わった（リストを削除して終了）</button>' +
+        '<div class="gmsub">🔒 消えるのは配達リストだけです（🅿️駐車位置・📝メモは残ります）</div>' +
+        '</div>';
+    }
     box.innerHTML = html;
     box.scrollTop = keepTop;
     convEnsure();            // 🅿️🏪 1件目の最寄り「駐車場あり」コンビニ（確認できなければ検索リンク）
@@ -3183,7 +3491,9 @@ function boot(payload, pd, badPartner, bootNote){
       ? (DATA.dateLabel + '（' + DATA.weekday + '）・' + total + '件' +
           (gone ? '（🗑削除' + gone + '）' : '') + (offn ? '（👥' + offn + '）' : ''))
       : '配達先なし（📷 写真から読み取る）';
-    document.getElementById('hprog').innerHTML = '完了 <b>' + done + '</b> / ' + total;
+    document.getElementById('hprog').innerHTML = isSimple()
+      ? '📋 コピー <b>' + nCopied() + '</b> / ' + total
+      : '完了 <b>' + done + '</b> / ' + total;
     document.getElementById('ptitle').textContent = STOPS.length
       ? ((PARTNER ? '👥 相方 ' : '') + '回る順 ①→' + total)
       : '配達リスト';
@@ -3499,6 +3809,17 @@ function boot(payload, pd, badPartner, bootNote){
     toast('↩ ' + (s.family || s.name) + ' 様を配達中に戻しました');
     try { if (navigator.vibrate) navigator.vibrate(18); } catch(e){}
   }
+  // 📋 GODOOR簡素版：コピー済み（グレー）のカードを長押しで未コピーに戻す
+  function reviveCopy(seq){
+    var s = bySeq[seq];
+    if (!s || !st.gcopy[seq]) return;
+    delete st.gcopy[seq];
+    save();
+    gmPaintCard(seq);
+    paintHead();
+    toast('↩ ' + (s.family || s.name) + ' 様を未コピーに戻しました');
+    try { if (navigator.vibrate) navigator.vibrate(18); } catch(e){}
+  }
 
   // ---------- 📋 GODOOR用に住所をコピー ----------
   function copyText(text, ok, fail){
@@ -3582,6 +3903,47 @@ function boot(payload, pd, badPartner, bootNote){
     copyText(g, function(){ toast('📋 GODOOR用に住所をコピーしました（部屋番号なし）'); },
                     function(){ toast('住所をコピーできませんでした。長押しで選択してください'); });
   }
+  // 📋 GODOOR簡素版の住所コピー：押したら即グレー（✓ コピー済）→ 長押しで戻す
+  function gmCopy(seq){
+    var s = bySeq[seq];
+    if (!s) return;
+    if (!String(s.addr || '').trim()){ toast('住所がありません'); return; }
+    copyText(godoorAddr(s.addr), function(){
+      if (!st.gcopy[seq]){ st.gcopy[seq] = 1; save(); }
+      gmPaintCard(seq);
+      paintHead();
+      syncGmFoot();
+      toast('📋 住所をコピーしました（グレー・長押しで戻せます）');
+      try { if (navigator.vibrate) navigator.vibrate(12); } catch(e){}
+    }, function(){
+      toast('住所をコピーできませんでした。長押しで選択してください');
+    });
+  }
+  // 📋 GODOOR簡素版の現地メモ（この端末＋ドライブに暗号化して保存）
+  function gmSaveMemo(seq){
+    var s = bySeq[seq];
+    if (!s) return;
+    if (!CRYPT_OK){ toast('この端末では暗号化保存を使えません'); return; }
+    var ta = document.querySelector('#list [data-gmmemo="' + seq + '"]');
+    if (!ta) return;
+    var text = (ta.value || '').trim();
+    var btn = document.querySelector('#list [data-gmmemo-save="' + seq + '"]');
+    if (btn){ btn.disabled = true; btn.textContent = '保存中…'; }
+    postMemo(s, text).then(function(ok){
+      var b2 = document.querySelector('#list [data-gmmemo-save="' + seq + '"]');
+      if (b2){ b2.disabled = false; b2.textContent = '🔒 保存'; }
+      if (!ok){ toast('メモを保存できませんでした'); return; }
+      toast(text ? '📝 メモを暗号化して保存しました' : '📝 メモを削除しました');
+    });
+  }
+  // リスト下部の「コピー済み n / 全件」の文字だけを更新する（リストは作り直さない）
+  function syncGmFoot(){
+    var f = document.getElementById('gmFoot'), sum = document.getElementById('gmFootSum');
+    if (!f || !sum) return;
+    var tot = shown().length, cp = nCopied();
+    sum.textContent = '📋 住所コピー ' + cp + ' / ' + tot + '件' + (tot && cp >= tot ? '（ぜんぶコピー済み）' : '');
+    f.classList.toggle('all', !!(tot && cp >= tot));
+  }
 
   // ---------- 左→右スワイプで削除 ----------
   // ・カード上部（上端から約75px＝実機で約2cm）はボタンが無いので、特に敏感に拾う
@@ -3591,20 +3953,23 @@ function boot(payload, pd, badPartner, bootNote){
   var SW_FLICK = 45;    // 右フリックとみなす最低距離（300ms以内・終盤も右向き）
   // 🖐 配完済み（グレー）カードは 550ms の長押しで配達中に戻す
   var LP_MS = 550;
-  var lp = {timer: null, seq: 0};
-  function lpCancel(){ if (lp.timer){ clearTimeout(lp.timer); lp.timer = null; } lp.seq = 0; }
+  var lp = {timer: null, seq: 0, kind: ''};
+  function lpCancel(){ if (lp.timer){ clearTimeout(lp.timer); lp.timer = null; } lp.seq = 0; lp.kind = ''; }
   function lpStart(el){
     lpCancel();
-    if (!el || !el.classList.contains('done')) return;
+    if (!el) return;
+    // 配完済み（✓）と、GODOOR簡素版のコピー済み（✓）の両方が長押しで戻せる
+    var kind = el.classList.contains('done') ? 'done' : (el.classList.contains('gmdone') ? 'copy' : '');
+    if (!kind) return;
     var q = Number(el.dataset.seq) || 0;
     if (!q) return;
-    lp.seq = q;
+    lp.seq = q; lp.kind = kind;
     lp.timer = setTimeout(function(){
       lp.timer = null;
-      var seq = lp.seq; lp.seq = 0;
+      var seq = lp.seq, k = lp.kind; lp.seq = 0; lp.kind = '';
       if (!seq) return;
       sw.clickAt = Date.now();            // 指を離したあとの click（詳細シート）は開かない
-      reviveDone(seq);
+      if (k === 'copy') reviveCopy(seq); else reviveDone(seq);
     }, LP_MS);
   }
   var sw = {el:null, card:null, seq:null, x0:0, y0:0, ux:0, uy:0,
@@ -3618,6 +3983,8 @@ function boot(payload, pd, badPartner, bootNote){
     if (sw.el) swDrop();
     // ↑↓ ボタンはスワイプ削除の対象にしない（≡ ハンドルは横スワイプなら削除に渡す）
     if (target && target.closest && target.closest('[data-move]')) return;
+    // 入力欄（メモなど）の上ではスワイプ削除・長押しを拾わない（文字を選ぶ操作を邪魔しない）
+    if (target && target.closest && target.closest('textarea,input')) return;
     var el = target && target.closest ? target.closest('.cw') : null;
     if (!el) return;
     var card = el.querySelector('.card');
@@ -4106,6 +4473,10 @@ function boot(payload, pd, badPartner, bootNote){
     }
     var d = e.target.closest('[data-done]');
     if (d){ e.preventDefault(); toggleDone(Number(d.dataset.done)); return; }
+    var gcp = e.target.closest('[data-gmcopy]');
+    if (gcp){ e.preventDefault(); e.stopPropagation(); gmCopy(Number(gcp.dataset.gmcopy)); return; }
+    var gmsv = e.target.closest('[data-gmmemo-save]');
+    if (gmsv){ e.preventDefault(); e.stopPropagation(); gmSaveMemo(Number(gmsv.dataset.gmmemoSave)); return; }
     var pk = e.target.closest('[data-park]');
     if (pk){ e.preventDefault(); var ps = bySeq[Number(pk.dataset.park)]; if (ps) recordParkHere(ps); return; }
     var cp = e.target.closest('[data-copy]');
@@ -4126,6 +4497,7 @@ function boot(payload, pd, badPartner, bootNote){
     if (e.target.closest('a.act')) return;          // the phone / navigation links do their own job
     var c = e.target.closest('.card');
     if (c){
+      if (isSimple()) return;                        // 📋 GODOOR簡素版：カードのタップでは何もしない（ボタンだけ）
       if (c.classList.contains('offp')){ toggleOff(Number(c.dataset.seq)); return; }   // 相方担当カードはタップで戻す
       openSheet(Number(c.dataset.seq));
     }
@@ -4176,8 +4548,12 @@ function boot(payload, pd, badPartner, bootNote){
     confirmNearPark();
   });
   document.getElementById('ncX').addEventListener('click', function(){
-    if (nearSeq != null) dismissNear(nearSeq);
-    else hideNear();
+    if (nearSeq != null){
+      var us = nearUnits.length ? nearUnits.slice() : [bySeq[nearSeq]];
+      us.forEach(function(u){ if (u) st.near[u.seq] = true; });
+      save();
+      hideNear();
+    } else hideNear();
   });
   document.getElementById('farYes').addEventListener('click', function(){
     var a = farAct; farAct = null; farAlt = null; farFix = null; closeFar();
@@ -4236,6 +4612,55 @@ function boot(payload, pd, badPartner, bootNote){
     if (guideStep() === '1') guideSet(2);
   });
   document.getElementById('hbrand').addEventListener('click', function(){ switchStore(); });
+  // 🗂 モード切替（🗺️ フルナビ版 ⇄ 📋 GODOOR簡素版）
+  document.getElementById('gmFull').addEventListener('click', function(){
+    if (!isSimple()) return;
+    GM.gm = 'full';
+    gmSavePref();
+    applyGm(false);
+    renderList(); paintHead();
+    if (map) draw(true);
+    toast('🗺️ フルナビ版（地図・ナビ・配完・到着ポップアップ）に切り替えました');
+  });
+  document.getElementById('gmSimple').addEventListener('click', function(){
+    if (isSimple()) return;
+    GM.gm = 'simple';
+    GM.ord = 'manual';        // 初期は✋マニュアル＝紙の伝票のままの順（載せサポートは出さない）
+    gmSavePref();
+    applyPaperOrder();
+    applyGm(true);
+    renderList(); paintHead();
+    if (map) draw(true);
+    toast('📋 GODOOR簡素版：紙の順で並べました（住所コピー・荷降ろし・メモ）');
+  });
+  // ✋ マニュアル（紙の順）／📍 近くから／🚀 遠くから
+  //  近くから・遠くからは一筆書きの最適順に並べ替えて、そのあと📦 載せサポートを開く
+  function gmOrder(mode){
+    GM.ord = mode;
+    gmSavePref();
+    if (mode === 'manual'){
+      applyGm(false);
+      applyPaperOrder();      // 間違えて押しても、すぐ紙の順に戻せる
+      renderList(); paintHead();
+      if (map) draw(true);
+      toast('✋ マニュアル：紙の伝票の順に戻しました（┩↓で並べ替え・載せサポートは省略）');
+      return;
+    }
+    st.mode = (mode === 'far') ? 'far' : 'near';
+    save();
+    applyGm(false);
+    optimize();
+    renderList(); paintHead();
+    if (map) draw(true);
+    toast(mode === 'far'
+      ? '🚀 遠くから：遠い順に並べ替えました（📦 載せサポートを開きます）'
+      : '📍 近くから：近い順に並べ替えました（📦 載せサポートを開きます）');
+    guideOff();
+    setTimeout(function(){ if (isSimple()) openLoad(); }, 320);
+  }
+  document.getElementById('ordMan').addEventListener('click', function(){ gmOrder('manual'); });
+  document.getElementById('ordNear').addEventListener('click', function(){ gmOrder('near'); });
+  document.getElementById('ordFar').addEventListener('click', function(){ gmOrder('far'); });
   document.getElementById('btScan').addEventListener('click', askShiftThenScan);
   document.getElementById('btScan2').addEventListener('click', askShiftThenScan);
   document.getElementById('shiftNo').addEventListener('click', function(){
@@ -4306,7 +4731,7 @@ function boot(payload, pd, badPartner, bootNote){
   });
   document.getElementById('retBtn').addEventListener('click', function(){
     st.ret = !st.ret; save();
-    if (!st.manual) optimize();      // 🏠 店に戻る往復は、実道路のコストで組み直す（手で並べた順は守る）
+    if (!st.manual && autoOrderAllowed()) optimize();      // 🏠 店に戻る往復は、実道路のコストで組み直す（手で並べた順は守る）
     draw();
     toast(st.ret ? '最後に店へ戻るルートを出します' : '店に戻るルートを消しました');
   });
@@ -4583,7 +5008,7 @@ function boot(payload, pd, badPartner, bootNote){
       if (!best) return;
       if (!DATA.store || !sameStore(DATA.store, best)){
         setStore(best);
-        optimize();
+        if (autoOrderAllowed()) optimize();
         draw();
         saveStorePref(false);
         refreshLocalRecords(true);     // 店舗が変わると匿名キーも変わる（復号し直す）
@@ -4597,6 +5022,8 @@ function boot(payload, pd, badPartner, bootNote){
   if (window.L) initMap();
   st.order.forEach(function(q){ if (!bySeq[q]) delete bySeq[q]; });
   setTab(st.tab || 'list');        // 初期表示はリスト（前回のタブを覚えていればそれ）
+  applyGm(false);                 // 🗂 前回の表示モード（フル／GODOOR簡素版）を復元
+  if (isSimple()) setTab('list');
   draw();
   if (window.L) setTimeout(function(){ if (map) map.invalidateSize(); }, 120);
 
@@ -4635,6 +5062,7 @@ function boot(payload, pd, badPartner, bootNote){
   // 🛣️ 初回に開いたとき：まだ手で並べ替えていなければ、実道路で一筆書きを組み直す
   // （手動の順番・前回の自動順はそのまま。OSRM が取れなければ何も変えない）
   (function(){
+    if (!autoOrderAllowed()) return;      // 📋 GODOOR簡素版の「紙の順」は組み直さない
     if (st.manual) return;
     var seqOrder = STOPS.map(function(s){ return s.seq; }).join(',');
     var auto = (st.autoSig && st.autoSig.length)
