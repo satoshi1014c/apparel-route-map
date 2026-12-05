@@ -1035,7 +1035,7 @@
   <button id="undoBtn" type="button">元に戻す</button>
 </div>
 
-<script id="enc" type="application/json">{"v":1,"iv":"GTCR5WZsuBa3yAZx","ct":"3lj0EIX92td2x0W1Pr2q0ND7Jq29-loa_cz20nWpfhiA7DHa8oSXXhkA2Wuwz73T9X_6bFMr20Ogy8QmmWrhsF1wRdR5W5tHLOo6sWvwM7ZJCJhH3X6riEMzXr5NuVB_YW7kie1kNfqrXovceZZql3XD_qBEbEk4hZL7d4lu0csdK-OQv_sFwji45M20e0sr2oGsFHv-lQWJg7ZgZwbzQ0WpT1iu2DU3ZIoOGF2K6cQ56eOjcT30SPufhPqD0DHtusCdZi1_F3FxpZx01lSVJNcbAIRNBVphoPNn6abJjAE9-EOIJUU8P22ZaMPkdA-FfKB_kibqrZAew17L-e6-qsxFTVwOD_crncvsqoHUwEkGfbBpJWYBHk4NfLhAllbKk_5ohZcVdGAAXOsoyMXwY3wl4JNxCvFyennzcMyoP4O1lC5NguXoKUN5yvm5I9H8lKIgf0v64M-AoKEhT38SrFDYziXZ1I3TP7SXaplGmcueTlZjRxUwR6WIn7KgWPbxC9WE6zAh4fX0fa_nJBdzysGM_z04QLS5wBO54HYQCqZaIigq9u7OhcYO7WdOGfU"}</script>
+<script id="enc" type="application/json">{"v":1,"iv":"qy-6VFRqeik59Rn-","ct":"XS8SPPKXHZvZQXrg9xpaQo1a4KqxPNJzDZcp38zL-GXyefaYwsva9SMi2v4hy6ct2Xo2NQ9LiT0FukgbjSEUdzvENCxIx3JqoFgiBuAHUvj7D7ShX8Ftompndm-nnWmNgw1xpOikO3ALh1SAvFy0jPUgkiX2k_2voXwYX2zKOrS_NePbJCCLOjQhNGjA1zezybQrLS3DjyS1LoBMin7iTPM7pVa-nsnnrntqBgE-bpG6yUXhnV66KZ9x-eQ245eqJJxa6l5rbIe9NjSSgzJtC3j1Juh_GgtC-b3b2by0PO0H6ekoCCDeMHmrPcPGnojpEAYvbtbBeFanU3UbGX4uPFe5sTB0KasviZkT_FXj1SCOfuSRgiD1lOiWyWvpII1meoZFqJm5n3yWV7xcxbL4T_z_K55f0QiQ_gtE6o0aDP0u8NUhYqFXEEZYHhTgKfjjFIJuA0jI06wmtzeaivmHVsv1vEW6DbkyArEgvvQrIplQ-1Y_YfMMZN0NArzOAosCHvXs_6h75wcLEa6pzIngWulWhfRS6MDAftJlI5KIfbwFO4e8svrWZvRzEolzT-M"}</script>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
 (function(){
@@ -3962,27 +3962,72 @@ function boot(payload, pd, badPartner, bootNote){
   }
 
   // ---------- 📋 GODOOR用に住所をコピー ----------
+  function syncExecCopy(text){
+    var sx = window.scrollX || 0, sy = window.scrollY || 0;
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('inputmode', 'none');
+    ta.style.cssText = 'position:fixed;top:0;left:0;width:2em;height:2em;padding:0;border:0;outline:0;background:transparent;opacity:0.01;font-size:16px;z-index:-1';
+    document.body.appendChild(ta);
+    try { ta.focus({ preventScroll: true }); } catch(e){ try { ta.focus(); } catch(e2){} }
+    ta.select();
+    try { ta.setSelectionRange(0, text.length); } catch(e){}
+    var done = false;
+    try { done = !!document.execCommand('copy'); } catch(e){ done = false; }
+    document.body.removeChild(ta);
+    try { window.scrollTo(sx, sy); } catch(e){}
+    return done;
+  }
+  function showManualCopy(text, ok, fail){
+    var old = document.getElementById('manualCopyPop');
+    if (old) old.remove();
+    var w = document.createElement('div');
+    w.id = 'manualCopyPop';
+    w.style.cssText = 'position:fixed;inset:0;z-index:9999;background:rgba(15,23,42,.55);display:flex;align-items:center;justify-content:center;padding:18px';
+    w.innerHTML =
+      '<div style="background:#fff;border-radius:16px;padding:16px;width:100%;max-width:360px;box-shadow:0 20px 40px rgba(0,0,0,.3);font-family:inherit">' +
+        '<div style="font-weight:800;font-size:15px;color:#0f172a;margin-bottom:8px">📋 下の住所をコピーしてください</div>' +
+        '<input id="mcInp" type="text" readonly style="width:100%;box-sizing:border-box;font-size:16px;padding:10px 12px;border:1.5px solid #cbd5e1;border-radius:10px;background:#f8fafc;color:#0f172a">' +
+        '<div style="display:flex;gap:8px;margin-top:10px">' +
+          '<button id="mcClose" type="button" style="flex:1;padding:11px;border:1px solid #cbd5e1;border-radius:10px;background:#fff;font-weight:700;font-size:14px">閉じる</button>' +
+          '<button id="mcDone" type="button" style="flex:1.4;padding:11px;border:0;border-radius:10px;background:#ea580c;color:#fff;font-weight:800;font-size:14px">📋 コピーする</button>' +
+        '</div>' +
+      '</div>';
+    document.body.appendChild(w);
+    var inp = w.querySelector('#mcInp');
+    inp.value = text;
+    inp.addEventListener('click', function(){ inp.focus(); inp.select(); try { inp.setSelectionRange(0, text.length); } catch(e){} });
+    w.querySelector('#mcClose').addEventListener('click', function(){ w.remove(); if (fail) fail(); });
+    w.querySelector('#mcDone').addEventListener('click', function(){
+      var d = syncExecCopy(text);
+      if (!d && navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(function(){ w.remove(); if (ok) ok(); }, function(){ inp.focus(); inp.select(); });
+        return;
+      }
+      w.remove();
+      if (d && ok) ok(); else if (fail) fail();
+    });
+    setTimeout(function(){ try { inp.focus(); inp.select(); inp.setSelectionRange(0, text.length); } catch(e){} }, 30);
+  }
   function copyText(text, ok, fail){
-    var legacy = function(){
+    var syncDone = false;
+    try { syncDone = syncExecCopy(text); } catch(e){}
+    if (syncDone){
       try {
-        var ta = document.createElement('textarea');
-        ta.value = text;
-        ta.setAttribute('readonly', '');
-        ta.style.position = 'fixed';
-        ta.style.top = '-1000px';
-        ta.style.left = '0';
-        ta.style.opacity = '0';
-        document.body.appendChild(ta);
-        ta.select();
-        try { ta.setSelectionRange(0, text.length); } catch(e){}
-        var done = document.execCommand('copy');
-        document.body.removeChild(ta);
-        if (done) ok(); else fail();
-      } catch(e){ fail(); }
-    };
+        if (navigator.clipboard && navigator.clipboard.writeText){
+          navigator.clipboard.writeText(text).catch(function(){});
+        }
+      } catch(e){}
+      ok();
+      return;
+    }
     if (navigator.clipboard && navigator.clipboard.writeText){
-      navigator.clipboard.writeText(text).then(ok, legacy);
-    } else legacy();
+      navigator.clipboard.writeText(text).then(ok, function(){
+        showManualCopy(text, ok, fail);
+      });
+    } else {
+      showManualCopy(text, ok, fail);
+    }
   }
   // 🔢 この便の番号（コース名の 11/13/15/17/19 はそれぞれ 1〜5 便。shift文字列や時刻帯でも推定）
   function benNo(){
@@ -4120,8 +4165,8 @@ function boot(payload, pd, badPartner, bootNote){
   }
   function swDown(target, x, y){
     if (sw.el) swDrop();
-    // ↑↓ ボタンはスワイプ削除の対象にしない（≡ ハンドルは横スワイプなら削除に渡す）
-    if (target && target.closest && target.closest('[data-move]')) return;
+    // ↑↓ ボタンやコピーボタンの上ではスワイプ削除・ドラッグを拾わない（タップを確実に通す）
+    if (target && target.closest && target.closest('[data-move],[data-gmcopy]')) return;
     // 入力欄（メモなど）の上ではスワイプ削除・長押しを拾わない（文字を選ぶ操作を邪魔しない）
     if (target && target.closest && target.closest('textarea,input')) return;
     var el = target && target.closest ? target.closest('.cw') : null;
