@@ -1035,7 +1035,7 @@
   <button id="undoBtn" type="button">元に戻す</button>
 </div>
 
-<script id="enc" type="application/json">{"v":1,"iv":"5D-Po8I6iNWwNlq4","ct":"G5QunqK7e2vZVlbrICbE56rh_iGWW370GQwZSYjtcsLyWhrPprrC28AYNv6I8ownx-lwXbjr7cSTpynF7IwsPyeqvLPYHUzlt2tAqEIFKGwOppTaCD9__p60nYFBWdjJTCCx3t70qRsbjReDNC48aeIRuPciHI-O_lCXoJAWWDvy5LObHrdit17eCe6Vh8OILWILAofHrALv3TcXVMA4iS8-ts_LNyEdzPGgJLIgUapWk1ID0cwdhvyEcawEV1mb_VLxYATh8fafvlbzQuxGvTX2aq0iWhu0yz2lNBE5-IyrQImJlndRWvb_UaToccA0mOuGTUmbm1zzDTyq6NX-QES5ns2RaXqKRkJ9dFEJEyRyIsEFlv06FWopXcVxVJjeJzl_JmmGlXxE-O0pP8T_LACp7jkwJ-i9pIJuhH9SK3BfDXfalDtPh4_axIrkAy1w4-t60cFqyccAyI0OhCgRVRnYX3v9uvJSifGIR_mp3QoboJsAMeneQEJGt8DYCHdZavgQRHjJ38K3LLYj0FEadQtJP7WgE-mKieM-YmlhJ2yw3TnO8HTbGxMO4tQF698"}</script>
+<script id="enc" type="application/json">{"v":1,"iv":"GTCR5WZsuBa3yAZx","ct":"3lj0EIX92td2x0W1Pr2q0ND7Jq29-loa_cz20nWpfhiA7DHa8oSXXhkA2Wuwz73T9X_6bFMr20Ogy8QmmWrhsF1wRdR5W5tHLOo6sWvwM7ZJCJhH3X6riEMzXr5NuVB_YW7kie1kNfqrXovceZZql3XD_qBEbEk4hZL7d4lu0csdK-OQv_sFwji45M20e0sr2oGsFHv-lQWJg7ZgZwbzQ0WpT1iu2DU3ZIoOGF2K6cQ56eOjcT30SPufhPqD0DHtusCdZi1_F3FxpZx01lSVJNcbAIRNBVphoPNn6abJjAE9-EOIJUU8P22ZaMPkdA-FfKB_kibqrZAew17L-e6-qsxFTVwOD_crncvsqoHUwEkGfbBpJWYBHk4NfLhAllbKk_5ohZcVdGAAXOsoyMXwY3wl4JNxCvFyennzcMyoP4O1lC5NguXoKUN5yvm5I9H8lKIgf0v64M-AoKEhT38SrFDYziXZ1I3TP7SXaplGmcueTlZjRxUwR6WIn7KgWPbxC9WE6zAh4fX0fa_nJBdzysGM_z04QLS5wBO54HYQCqZaIigq9u7OhcYO7WdOGfU"}</script>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
 (function(){
@@ -1113,7 +1113,7 @@ decrypt(keyB64).then(function(payload){
 function boot(payload, pd, badPartner, bootNote){
   var API = payload.api || null;
   // ---------- ☁️ 保存先は「その人のGoogleドライブ」だけ ----------
-  //  汎用版は他の人も使う想定。錦織さんのGAS（スプレッドシート）には
+  //  汎用版は他の人も使う想定。既存の共有GAS（別の現場のスプレッドシート）には
   //  他人のリスト・駐車位置・メモを一切書き込まない。
   //  ・既定：この端末の中だけに暗号化して保存（localStorage）
   //  ・⚙ で「自分のGAS（自分のGoogleドライブ）URL＋トークン」を入れた人だけ、
@@ -1561,7 +1561,7 @@ function boot(payload, pd, badPartner, bootNote){
           TEXT.encode(JSON.stringify(rec))).then(function(ct){
           store.recs[id] = {iv: b64ue(iv), ct: b64ue(ct), at: Date.now()};
           if (!writeParkStore(store)) return false;
-          // ☁️ 先生のGoogleドライブ（GASのシート）へも暗号文だけを送る（画面は待たせない）
+          // ☁️ 自分のGoogleドライブ（自分のGASのシート）へも暗号文だけを送る（画面は待たせない）
           driveSaveRec(s, rec);
           return true;
         });
@@ -1624,7 +1624,7 @@ function boot(payload, pd, badPartner, bootNote){
     return saveRecordLocal(s, patch, okMsg, silent);
   }
 
-  // ---------- ☁️ 先生のGoogleドライブ（自分のGAS＋シート）へ暗号化して保存・復元 ----------
+  // ---------- ☁️ 自分のGoogleドライブ（自分のGAS＋シート）へ暗号化して保存・復元 ----------
   // 平文（氏名・住所・メモ・座標）はシートに一切出さない。
   //   行のキー（nameKey）: 「店舗＋苗字＋正規化住所」の SHA-256（64桁hex・不可逆）
   //   メモ欄            : ENC1: + base64url( IV12 + AES-256-GCM( {v,p,d,m,t} ) )
@@ -5031,7 +5031,7 @@ function boot(payload, pd, badPartner, bootNote){
       esc(m ? m.memo : '') + '</textarea>';
     h += '<div class="mrow"><button id="memoSave" type="button">🔒 暗号化して保存</button></div>' +
       '<div class="mrow"><button id="posBtn" type="button" style="background:#1d4ed8;width:100%">🅿️ 停車位置・📍玄関を記録（暗号化して保存）</button></div>' +
-      '<div class="mnote">🔒 氏名・住所・メモ・座標は暗号化（SHA-256の匿名キー＋AES-256-GCM）して、この端末と先生のGoogleドライブにだけ保存します。シートに残るのは復号できない鍵と暗号文だけで、平文はどこにも出ません。便の終了時刻で配達リストが消えても、同じお宅の伝票を次に読み込むと自動で戻ります。</div></div>';
+      '<div class="mnote">🔒 氏名・住所・メモ・座標は暗号化（SHA-256の匿名キー＋AES-256-GCM）して、この端末（と、⚙で自分のGASを設定した場合は自分のGoogleドライブ）にだけ保存します。シートに残るのは復号できない鍵と暗号文だけで、平文はどこにも出ません。</div></div>';
     return h;
   }
   function wireMemoBox(s){
@@ -5376,7 +5376,7 @@ function boot(payload, pd, badPartner, bootNote){
   restoreListFromDrive();
   // ☁️ 写真から読んだリスト（新しい便）は、この時点でドライブの同じ1エントリへ上書き
   if (fromScan) scheduleListSave();
-  // ☁️ 先生のGoogleドライブの暗号文（ENC1:…）も読み、端末より新しければ取り込む
+  // ☁️ 自分のGoogleドライブの暗号文（ENC1:…）も読み、端末より新しければ取り込む
   driveFetchMemos();
   autoStore();
   // 🛣️ 初回に開いたとき：まだ手で並べ替えていなければ、実道路で一筆書きを組み直す
