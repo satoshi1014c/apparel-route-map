@@ -294,6 +294,16 @@
   .cw.ready .cdel{background:#b91c1c; box-shadow:inset 0 0 0 2px #fecaca}
   .cw.sw{user-select:none; -webkit-user-select:none}
 
+  /* ---------- ✓ 配完済み：リストから消さずグレーアウト（長押しで戻す） ---------- */
+  .cw.done .card{background:#f1f5f9; box-shadow:none}
+  .cw.done .card .nm{color:#64748b}
+  .cw.done .card .ad,.cw.done .card .sm{color:#94a3b8}
+  .cw.done .card .num{filter:grayscale(1); opacity:.55}
+  .cw.done .card .bd2{opacity:.6}
+  .card .chip2.ok{background:#dcfce7; color:#15803d}
+  .card .lpsm{font-size:10.5px; font-weight:800; color:#94a3b8; margin-left:6px}
+  #allDone .lphint{margin-top:10px; font-size:11px; font-weight:800; color:#64748b; line-height:1.5}
+
   /* ---------- ↕ 手動で順番を入れ替える（↑↓ ボタン・≡ ドラッグ） ---------- */
   .card{gap:8px}
   .card .dh{flex:0 0 20px; align-self:center; height:64px; display:flex; align-items:center; justify-content:center;
@@ -383,6 +393,7 @@
     color:#92400e; font-family:inherit; font-size:11.5px; font-weight:800; display:flex; align-items:center;
     justify-content:center; gap:5px; cursor:pointer}
   #importBar #btReset{flex:0 0 auto; border-color:#cbd5e1; background:#f8fafc; color:#475569; padding:0 10px}
+  #importBar #btReset.armed{background:#b91c1c; border-color:#b91c1c; color:#fff; animation:wpulse 1s ease-in-out infinite}
   #scanWarn{flex:1 1 100%; font-size:10px; color:#b45309; font-weight:800; line-height:1.4}
   .acts2{display:flex; gap:5px; margin-top:5px}
   .act.sv,.act.yh{flex:1 1 0; justify-content:center}
@@ -817,7 +828,7 @@
   <button id="undoBtn" type="button">元に戻す</button>
 </div>
 
-<script id="enc" type="application/json">{"v":1,"iv":"0JfoewA_vVfCv4EK","ct":"LcaP5-ayknkiPqCy1FUiX0BaenhCiSaAof-k3j7xj7rgUM-0cNXFVxIFYPcOT8euPtS0NWQOwF3WPHbrbFPX2RsB9SlSP3Qzyh3gci6CWF-u7V3HRhe_pouPXP2mm5d67hIQ5WCXTEMa0Gpo0bQ6_h_2zfIuYRFbkNPKRsfw1DzBekWVQ81AvM-S201B71VJRXUoaH8BjWirfWo9-6rDO2hTs1r0kKEqTI3vL8LQVz6wSyV4lzyx2phyjDRyJN5ijAMdISRwfXOOyebTs4NKbH891AY-1PZ5AJZi9IQt1G-GY5veL4dULAPbwjv2_9pWRTlFQP21hD0NP1M-LXaZvYtRhKHexeHy0KXs7HQaMR2hALot_Lq0MozN0Kd7V72paBJwcL5svtFBKsDzFmxsojnjYplY0QzPf7wkZG56esGjCUwA8zQa5pim1zwOK3vTLH1IUt3tWPbLdQDujKgDTqiu_ICoKu62g5AERTGPZOJuGQPhY5cpi1gPO7wafYagSaK1LXEBMGiH8ERGVJqFH8ucP4oRNqSnBeeyi6GmOHhyBqhaQ7v36zWrtlXFsgzprYWoi-A3YY1zAWTEcDOK1IvGG7W_XPCys8ST2aZdAoCfmj0iPqN71jL4zZIE3WU--iuFtOsAGr7bmEIY45m1sIJ4XvgCAJXavXubD5BKKw7-WIT058gfx92Y6Xco5_KpDR9QJ9-yNuQKRLB2V_gM0oCuJKK___7MePT4x5ElJ0hkvsM9qYS4Gbz_TyyLxvKyHXpmgeh8WqKJwZlnk1Hn-YU1tP-cBtq5fnjTBwTOs50PZvTShb2K-pd206OnX883WfogzNQLrbIr-7AWxV8vj4cTFI1N_NfuKeWF9ilHiFDDCPjxPi5AXjgmZWFwgXgyZqda-B85zc2jJPtuIrllJWgOCFgZZTB_-IFMzLRKJPUAi9uuCR8jRB4r9aSWQ1KTQUtSLJ4RsUwdimXQXc84TfOdsRNJ_2oUcl6dyQflmkjfyferXFwDLWtJmxKM9uXdBi0PjcGse6lN7Yvr2owyvGff_FzTRVAuIvYdeehzsqgBXoVjIrk"}</script>
+<script id="enc" type="application/json">{"v":1,"iv":"fBoKWUA2nqdHpBxn","ct":"IPwBkiU1KQHxSungg_fZAhEzB09E1vMk3kLh-WLPL-Hm6iU6e_OHJVuDd7d0N8UFKsqeFlbBVb-a-QWFZ8nD6FnPQby06NTlSB3yfaAJINEXHHcBddFdc5wwjUxAkIYrvuF4Prx0t2nwTqNBUN-S0JyRYBQkmp0tYijg_IkQioUo94SUs4QHcnwBtSEE0IHLJlYra5sDXvpjDgqO0LWlfTowWYkSNogOHIyibjCj4pKfhPZXyuMvve-nKCT87EcVPhBZEYDR_g92rMEKJwpxtqiGfNKpcZHx563T-GYHhkj98rOPCknGbZsz_1wMx44wnSd3dmmVEKb0KKh_rt3-P8UDEZJXZWcqM7pJ5K2RTkVHDPLcHEHGt0ohbi8XIGRV4zym5Hto3mKM1mO7isZOLgKE8386uqj7aIZSGLfmUnDsXnx5GDmDxVaD7Di0O18gIkaETaUklM45plwbJZtmhT2ulA2Uz7zGpwcsgvbuAbageJwMkDDRAF3U7Uwg8snqRqSjxSNO5rL0B1lxrBC0Xm43TfTFls5UA9XlEX4aT3NZfWHqD1eguDVAwwOh7THk56oRt12uc5kn9yT9AJpfOmfMYSg9yJnWXQf-Fkz7Tj4gMI2u7kzod1Xbm7917s0xAyv5ObsEO4crF-fXS5fDVXSTMVC1C9gYbvvWgPUdtLBKiwCr2ejhmL6iS9qJorEn0Fr10q3cCWOP4lxetoHiSuNy2nhRB4JwP_66q0gI6Yz6louX6DZh2ZBxM5WVw_3eejrT-3VwiB2RtqOhpbkRvDN_RA7iJcnmk22HVpH90yXDJOFgLnkrtahLS8Z-O-zrSvWIbJQw85TTImRf81DjKVojzkc6Lg45I2DpbhC4UtXAMSCDoJiLkPNjOUS7q5kfyoVuHzbFFWOcMbOWITy9RrQTV011GdvW86eRr3XimKlSzHgJptKBznp8cosGHMj2-hNOOTB3GqF8RxDLgREvdhJQW13i2KGAPj90sPy8ZjgElQ9olQQQtFTMfd4Mcdo0W5zOO_nTVsqlepJwEQtafgZTr723sy2OtB7TOuYATbkAkyV5MLs"}</script>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
 (function(){
@@ -922,14 +933,31 @@ function boot(payload, pd, badPartner, bootNote){
   // その時刻を過ぎたら（配完を押した人も押さなかった人も関係なく）端末の客先情報を全部消す。
   var EXP_KEY = 'c_exp_v1';
   var PURGE_FLAG = 'c_purged_v1';
-  // 「13:00-15:00」「1300-1500」「13-15」「13:00〜15:00」などから終了時刻（分）を出す。取れなければ null
+  // 「13:00-15:00」「1300-1530」「13-15」「13時〜15時」などから終了時刻（分）を出す。取れなければ null
   function endMinutes(course, time){
     var s = ' ' + String(time || '') + ' ' + String(course || '') + ' ';
-    var re = /(\d{1,2})(?::(\d{2}))?\s*(?:-|–|—|~|〜|～|から)\s*(\d{1,2})(?::(\d{2}))?/;
-    var m = s.match(re);
+    var SEP = '\\s*(?:-|–|—|~|〜|～|から|to)\\s*';
+    var m = null, eh = 0, em = 0;
+    // ⓪ 13時から15時30分 ／ 13時〜15時（時・分の日本語表記）
+    m = s.match(new RegExp('(\\d{1,2})\\s*時(?:\\s*(\\d{1,2})\\s*分)?' + SEP + '(\\d{1,2})\\s*時(?:\\s*(\\d{1,2})\\s*分)?'));
+    if (m){ eh = Number(m[3]); em = m[4] != null ? Number(m[4]) : 0; }
+    // ① 13:00-15:30 ／ 13:00〜15:00（時:分）
+    if (!m){
+      m = s.match(new RegExp('(\\d{1,2})[:：](\\d{2})' + SEP + '(\\d{1,2})[:：](\\d{2})'));
+      if (m){ eh = Number(m[3]); em = Number(m[4]); }
+    }
+    // ② 1300-1530 ／ 1100〜1300（4桁連続。語の切れ目にあるものだけ読む＝「配13A」の13は拾わない）
+    if (!m){
+      m = s.match(new RegExp('(?:^|[\\s配便A-Za-z])(\\d{2})(\\d{2})' + SEP + '(\\d{2})(\\d{2})(?=[\\s配便A-Za-z]|$)'));
+      if (m){ eh = Number(m[3]); em = Number(m[4]); }
+    }
+    // ③ 13-15 ／ 13時〜15時 ／ 13時から15時（分が無い表記）
+    if (!m){
+      m = s.match(new RegExp('(?:^|[\\s配便A-Za-z])(\\d{1,2})\\s*(?:時)?' + SEP + '(\\d{1,2})\\s*(?:時)?(?=[\\s配便]|$)'));
+      if (m){ eh = Number(m[2]); em = 0; }
+    }
     if (!m) return null;
-    var eh = Number(m[3]), em = m[4] != null ? Number(m[4]) : 0;
-    if (eh > 24 || em > 59) return null;
+    if (eh > 24 || em > 59 || eh < 0) return null;
     if (eh === 24) eh = 23;
     return eh * 60 + em;
   }
@@ -979,13 +1007,9 @@ function boot(payload, pd, badPartner, bootNote){
       kill.forEach(function(k){ try { localStorage.removeItem(k); } catch(e){} });
       try { sessionStorage.setItem(PURGE_FLAG, noteMsg || '1'); } catch(e){}
     } catch(e){}
+    // ☁️ ドライブのリスト（固定1エントリ）も空にする。相方の端末からは消さない
+    if (!PARTNER) driveListClear();
     location.reload();
-  }
-  function checkExpiry(){
-    if (!EXP) return false;                 // 表示している配達リストが無ければ、消すものも無い
-    if (Date.now() < EXP) return false;
-    purgeClientData();
-    return true;
   }
   if (bootNote === 'partner-expired'){
     // 相方URL：終了時刻後は中身を見せない（この端末に残っている相方用の状態も消す）
@@ -998,7 +1022,6 @@ function boot(payload, pd, badPartner, bootNote){
       del.forEach(function(k){ try { localStorage.removeItem(k); } catch(e){} });
     } catch(e){}
   }
-  if (checkExpiry()) return;              // すでに終了時刻を過ぎている → 消してから開き直す
   var $ = function(s){ return document.querySelector(s); };
   function esc(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){
     return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]; }); }
@@ -1030,7 +1053,11 @@ function boot(payload, pd, badPartner, bootNote){
   if (!Array.isArray(st.autoSig)) st.autoSig = null;          // 最後に自動で並べた順（起動時の上書き判定）
   if (typeof st.panel !== 'string') st.panel = 'peek';
   // 配達先が0件のときは、端末に便の状態を書き残さない（保存する中身がない）
-  function save(){ if (!STOPS.length) return; try { localStorage.setItem(DAYKEY, JSON.stringify(st)); } catch(e){} }
+  function save(){
+    if (!STOPS.length) return;
+    try { localStorage.setItem(DAYKEY, JSON.stringify(st)); } catch(e){}
+    scheduleListSave();            // ☁️ 配完・順番・削除の変化をドライブの固定1エントリへ（暗号化）
+  }
 
   var bySeq = {};
   STOPS.forEach(function(s){ bySeq[s.seq] = s; });
@@ -1057,8 +1084,10 @@ function boot(payload, pd, badPartner, bootNote){
   }
   function numOf(s){ return s ? (numMap()[s.seq] || 0) : 0; }
   function numTotal(){ return numBase().length; }
-  // リストに実際に並ぶ分（配完・削除・相方担当は出さない）
-  function shown(){ return ordered().filter(function(s){ return !isDone(s); }); }
+  // リストに並ぶ分（削除・相方担当は出さない）。配完済みもグレーで残す（ユーザー指示）
+  function shown(){ return ordered(); }
+  // まだ配り終わっていない分（ナビ・載せアシスト・1件目のコンビニなどに使う）
+  function openList(){ return ordered().filter(function(s){ return !isDone(s); }); }
   // 未配達ぶんだけを新しい順に差し替える（配完・削除・相方担当は st.order 上の元の位置に残す）
   function mergeOpenOrder(seqList){
     var slots = [], i;
@@ -1123,7 +1152,6 @@ function boot(payload, pd, badPartner, bootNote){
     startWatch();
   }
   function onResume(){
-    if (checkExpiry()) return;              // ⏰ 便の終了を過ぎていたら、位置を取り直す前に消す
     if (document.hidden) return;
     var stale = !lastFix || (Date.now() - lastFix.t) > 20000;
     refreshFix();
@@ -1401,6 +1429,116 @@ function boot(payload, pd, badPartner, bootNote){
       if (!n) return 0;
       writeParkStore(store);
       return refreshLocalRecords(true).then(function(){ return n; });
+    });
+  }
+
+  // ---------- ☁️ 配達中のリスト（DATA＋配完状況）をドライブの固定1エントリに暗号化保存 ----------
+  // ・ゴミを溜めない：保存先はシート（_active_list）の同じセルだけで、新しいファイルは作らない。
+  // ・便の終了時（「✅ すべて終わった」・↩ 元に戻す）に clear_list で空にする。
+  // ・🅿️駐車位置・📝メモの共有（save_memo / get_memos の行）とは完全に別の場所なので触らない。
+  // ・復号できるのは URL の #k=… を持つ端末だけ（鍵は URL にだけある）。
+  var listSyncTimer = null, listSyncBusy = false, listSyncAgain = false, listDriveWarned = false;
+  function listCryptoKey(usages){
+    return crypto.subtle.importKey('raw', b64u(keyB64), {name: 'AES-GCM'}, false, usages || ['encrypt', 'decrypt']);
+  }
+  function activeListPayload(){
+    var d = {};
+    for (var k in DATA){ d[k] = DATA[k]; }
+    d.stops = (DATA.stops || []).map(function(x){
+      var o = {};
+      for (var k2 in x){
+        if (k2 === 'memo' || k2 === 'memoBy' || k2 === 'memoAt' || k2 === 'park' || k2 === 'door') continue;
+        o[k2] = x[k2];
+      }
+      return o;
+    });
+    return {vL: 1, data: d, st: st, expiresAt: EXP, savedAt: Date.now()};
+  }
+  function driveListSave(){
+    if (PARTNER || !API || !API.url || !CRYPT_OK || !keyB64 || !STOPS.length) return Promise.resolve(false);
+    if (listSyncBusy){ listSyncAgain = true; return Promise.resolve(false); }
+    listSyncBusy = true;
+    var body = '';
+    try { body = JSON.stringify(activeListPayload()); } catch(e){ listSyncBusy = false; return Promise.resolve(false); }
+    return listCryptoKey(['encrypt']).then(function(key){
+      var iv = crypto.getRandomValues(new Uint8Array(12));
+      return crypto.subtle.encrypt({name: 'AES-GCM', iv: iv}, key, TEXT.encode(body)).then(function(ct){
+        var all = new Uint8Array(12 + ct.byteLength);
+        all.set(iv, 0); all.set(new Uint8Array(ct), 12);
+        return fetch(API.url, {
+          method: 'POST',
+          headers: {'Content-Type': 'text/plain;charset=utf-8'},
+          redirect: 'follow',
+          body: JSON.stringify({token: API.token, action: 'save_list',
+            blob: 'ENCL1:' + b64ue(all), at: Date.now()})
+        });
+      });
+    }).then(function(res){ return res.json(); }).then(function(j){
+      listSyncBusy = false;
+      if (listSyncAgain){ listSyncAgain = false; scheduleListSave(); }
+      if (j && j.ok) return true;
+      // 古いGAS（save_list 未対応）なら、一度だけ知らせる
+      if (j && j.error === 'action' && !listDriveWarned){
+        listDriveWarned = true;
+        setTimeout(function(){ toast('☁️ ドライブ保存はGASの更新後に使えます'); }, 1500);
+      }
+      return false;
+    }, function(){ listSyncBusy = false; return false; });
+  }
+  function scheduleListSave(){
+    if (PARTNER || !API || !STOPS.length || !CRYPT_OK) return;
+    if (listSyncTimer) clearTimeout(listSyncTimer);
+    listSyncTimer = setTimeout(function(){ listSyncTimer = null; driveListSave(); }, 1200);
+  }
+  function driveListFetch(){
+    if (!API || !API.url || !CRYPT_OK || !keyB64) return Promise.resolve(null);
+    var u = API.url + '?token=' + encodeURIComponent(API.token) + '&action=get_list';
+    return fetch(u, {cache: 'no-store'}).then(function(res){ return res.json(); }).then(function(j){
+      if (!j || !j.ok) return null;
+      var blob = String(j.blob || '');
+      if (blob.indexOf('ENCL1:') !== 0) return null;
+      var raw = b64u(blob.slice(6));
+      if (raw.length < 20) return null;
+      return listCryptoKey(['decrypt']).then(function(key){
+        return crypto.subtle.decrypt({name: 'AES-GCM', iv: raw.slice(0, 12)}, key, raw.slice(12));
+      }).then(function(buf){ return JSON.parse(new TextDecoder().decode(buf)); });
+    }).catch(function(){ return null; });
+  }
+  // ドライブの固定エントリ（リスト）を空にする。🅿️メモの行には触らない
+  function driveListClear(){
+    if (!API || !API.url) return Promise.resolve(false);
+    try {
+      return fetch(API.url, {
+        method: 'POST',
+        headers: {'Content-Type': 'text/plain;charset=utf-8'},
+        redirect: 'follow',
+        keepalive: true,
+        body: JSON.stringify({token: API.token, action: 'clear_list'})
+      }).then(function(res){ return res.json(); }).then(function(j){ return !!(j && j.ok); },
+               function(){ return false; });
+    } catch(e){ return Promise.resolve(false); }
+  }
+  // 端末にリストが無いとき：ドライブの固定エントリから戻す（便の配達区間の中だけ）
+  function restoreListFromDrive(){
+    if (PARTNER || STOPS.length || fromScan) return;
+    driveListFetch().then(function(p){
+      if (!p || !p.data || !Array.isArray(p.data.stops) || !p.data.stops.length) return;
+      var ex = (typeof p.expiresAt === 'number') ? p.expiresAt : p.data.expiresAt;
+      if (typeof ex === 'number' && !(ex > Date.now())){
+        // 便の時間帯が終わったものは戻さない。ドライブの固定エントリは空にする（ゴミを残さない）
+        driveListClear();
+        return;
+      }
+      try {
+        localStorage.setItem('c_scan_v1', JSON.stringify({at: Date.now(), data: p.data}));
+        if (p.st && p.st.order){
+          localStorage.setItem('c_' + String(p.data.date || 'day') + '_' + String(p.data.course || '') + '_v1',
+            JSON.stringify(p.st));
+        }
+        localStorage.setItem(EXP_KEY, JSON.stringify({expiresAt: ex, date: p.data.date || '', course: p.data.course || ''}));
+      } catch(e){ return; }
+      toast('☁️ ドライブから配達中のリストを戻しました');
+      setTimeout(function(){ location.reload(); }, 900);
     });
   }
 
@@ -2693,51 +2831,15 @@ function boot(payload, pd, badPartner, bootNote){
   }
   function noteCls(t){ return /欠品|不在|変更/.test(t) ? 'note' : 'note warn'; }
 
-  // ---------- 🧹 全件完了後の客先情報クリア（最終便は自動） ----------
-  // 最終便（終了時刻が19:00以降：17-19 / 18-20 / 19-21 など、または5便）は、
-  // 全件配完で客先情報をクリアしてよい（ユーザー決定）。ただし最後の1件を誤って
-  // スワイプしたときのために、すぐには消さずに30秒の「元に戻す」余地を残す。
-  var FINAL_CLEAR_MS = 30000;
-  var FINAL = (function(){
-    var mins = endMinutes(DATA.course, DATA.time);
-    if (mins != null && mins >= 19 * 60) return true;
-    return benNo() === 5;
-  })();
-  var clearTimer = null, clearTick = null, clearDeadline = 0, allDoneSig = '';
+  // ---------- ✅ 全件配完後の「すべて終わった」で削除 ----------
+  // 🔒 勝手な自動消去はしない（ユーザー決定：時間切れ・30秒カウント・コピー後も消さない）。
+  //    全件配完のあと、本人が「✅ すべて終わった」を押したときだけ、端末のリストと
+  //    ドライブのリスト（固定1エントリ）を削除する。🅿️駐車位置・📝メモは絶対に残す。
   function allDelivered(){
     var list = ordered();
     return STOPS.length > 0 && list.length > 0 && nDone() === list.length;
   }
-  function stopAutoClear(){
-    if (clearTimer){ clearTimeout(clearTimer); clearTimer = null; }
-    if (clearTick){ clearInterval(clearTick); clearTick = null; }
-  }
-  function tickAutoClear(){
-    var el = document.getElementById('autoClr');
-    if (!el){ return; }
-    var left = Math.max(0, Math.round((clearDeadline - Date.now()) / 1000));
-    el.textContent = left > 0
-      ? 'あと ' + left + ' 秒で客先情報を自動で消します（間違えたらすぐ「元に戻す」）'
-      : '客先情報を消しています…';
-  }
-  function updateAutoClear(){
-    var sig = allDelivered() ? ('all' + ordered().length) : '';
-    if (sig === allDoneSig){ tickAutoClear(); return; }
-    allDoneSig = sig;
-    stopAutoClear();
-    if (!sig || !FINAL) return;            // 通常便は自動では消さない（ボタンでだけ消す）
-    clearDeadline = Date.now() + FINAL_CLEAR_MS;
-    tickAutoClear();
-    clearTick = setInterval(tickAutoClear, 1000);
-    clearTimer = setTimeout(function(){
-      clearTimer = null;
-      if (clearTick){ clearInterval(clearTick); clearTick = null; }
-      if (!allDelivered()) return;         // 元に戻されていたら消さない
-      var bn = benNo();
-      purgeClientData('🧹 ' + (bn ? bn + '便' : 'この便') + 'の客先情報をクリアしました（お疲れさまでした）');
-    }, FINAL_CLEAR_MS);
-  }
-  // 🧹 ボタンは2回タップで確定（誤操作防止）
+  // ✅ ボタンは2回タップで確定（誤操作で一日のリストを消さないため）
   var wipeArm = null, wipeTimer = null;
   function disarmWipe(){
     if (wipeTimer){ clearTimeout(wipeTimer); wipeTimer = null; }
@@ -2746,17 +2848,16 @@ function boot(payload, pd, badPartner, bootNote){
     if (b){ b.textContent = wipeArm.label; b.classList.remove('armed'); }
     wipeArm = null;
   }
-  function askWipe(btn){
+  function askFinish(btn){
     if (!btn) return;
     if (wipeArm && wipeArm.id === btn.id && (Date.now() - wipeArm.at) < 6000){
       disarmWipe();
-      var bn = benNo();
-      purgeClientData('🧹 ' + (bn ? bn + '便' : 'この便') + 'の客先情報をクリアしました（お疲れさまでした）');
+      purgeClientData('✅ すべて終わった：この便のリストを削除しました（お疲れさまでした）');
       return;
     }
     disarmWipe();
     wipeArm = {id: btn.id, label: btn.textContent, at: Date.now()};
-    btn.textContent = '⚠ もう一度タップで消去します';
+    btn.textContent = '⚠ もう一度タップでリストを削除します';
     btn.classList.add('armed');
     wipeTimer = setTimeout(disarmWipe, 6000);
   }
@@ -2772,7 +2873,7 @@ function boot(payload, pd, badPartner, bootNote){
                    'https://overpass.kumi.systems/api/interpreter'];
   var CONV_MS = [4000, 3500];          // 本体 → 予備ミラー（合計しても待たせすぎない）
   function convFirst(){
-    var l = shown();
+    var l = openList();
     return l.length ? l[0] : null;     // 最初の未配達（並べ替え・配完で変われば、そのときの1件目）
   }
   function convKeyOf(s){ return (+s.lat).toFixed(5) + ',' + (+s.lon).toFixed(5); }
@@ -2967,8 +3068,9 @@ function boot(payload, pd, badPartner, bootNote){
       from.lat + ',' + from.lon + '&destination=' + DATA.store.lat + ',' + DATA.store.lon;
   }
   function renderList(){
-    var box = document.getElementById('list'), html = '', list = shown();
+    var box = document.getElementById('list'), html = '', list = shown(), openNow = openList();
     var nm = numMap(), ntot = numTotal();
+    var firstOpen = openNow.length ? openNow[0].seq : null;
     var keepTop = box.scrollTop;
     if (!STOPS.length){
       // 🗒 初期状態：客先情報は1件も持たない。読み取りと店舗切替だけを案内する
@@ -2980,9 +3082,9 @@ function boot(payload, pd, badPartner, bootNote){
         '<div class="store">出発する店舗：<b>' + esc(DATA.store.name) + '</b><br>' +
           '<button type="button" data-store-switch="1">🏪 店舗を切り替える（' + esc(nextStore().short) + '）</button></div>' +
         '<div class="warn">🔒 読み取った客先情報は<b>この端末にだけ</b>残り、' +
-          'この便の配達時間が終わると自動で消えます。</div>' +
+          '「✅ すべて終わった」を押すと消えます（勝手には消えません）。</div>' +
         '</div>';
-    } else if (list.length === 0){
+    } else if (openNow.length === 0){
       var bn = benNo();
       var doneTxt = bn ? (bn + '便完了しました。') : '配達完了しました。';
       html += '<div id="allDone">' +
@@ -2991,14 +3093,28 @@ function boot(payload, pd, badPartner, bootNote){
         '<button id="backStoreBtn" type="button" data-backstore="1">🚗 ' +
           esc(DATA.store.short) + 'へ戻るナビ</button>' +
         '<button class="alt" id="copyDone" type="button" data-copydone="1">📋「' + esc(doneTxt) + '」をコピー</button>' +
-        (FINAL
-          ? '<button class="wipe" id="wipeBtn" type="button" data-wipe="1">🧹 客先情報を今すぐクリアして終了</button>' +
-            '<div class="autoclr" id="autoClr">あと ' + Math.round(FINAL_CLEAR_MS / 1000) + ' 秒で客先情報を自動で消します（間違えたらすぐ「元に戻す」）</div>'
-          : '<button class="alt wipe2" id="wipeBtn" type="button" data-wipe="1">🧹 今すぐ客先情報をクリア</button>') +
+        '<button class="wipe" id="finishBtn" type="button" data-finish="1">✅ すべて終わった（リストを削除して終了）</button>' +
+        (list.length ? '<div class="lphint">配完済みのカードは下に残っています（長押しで戻せます）</div>' : '') +
         '</div>';
     }
     list.forEach(function(s, idx){
       var num = nm[s.seq] || (idx + 1);            // 🧭 配完・削除しても繰り上がらない元の番号
+      var oi = openNow.indexOf(s);
+      if (isDone(s)){
+        // ✓ 配完済み：リストから消さず、グレーアウトで残す（長押しで戻せる）
+        html += '<div class="cw done" data-seq="' + s.seq + '">' +
+          '<div class="card done" data-seq="' + s.seq + '">' +
+          '<div class="num">' + num + '</div>' +
+          '<div class="bd2"><i>バケット</i><b>' + esc(s.bucket) + '</b></div>' +
+          '<div class="body">' +
+            '<div class="l1"><span class="nm">' + esc(s.name) + ' 様</span>' +
+              '<span class="paper">紙順 ' + esc(s.paper) + '</span></div>' +
+            '<div class="ad">' + esc(s.addr) + '</div>' +
+            '<div class="meta"><span class="chip2 ok">✓ 配完済</span>' +
+              '<span class="lpsm">長押しで配達中に戻す</span></div>' +
+          '</div></div></div>';
+        return;
+      }
       html += '<div class="cw" data-seq="' + s.seq + '">' +
         '<div class="cdel" aria-hidden="true"><span class="ic">🗑️</span>削除</div>' +
         '<div class="card" data-seq="' + s.seq + '">' +
@@ -3010,7 +3126,7 @@ function boot(payload, pd, badPartner, bootNote){
             '<span class="paper">紙順 ' + esc(s.paper) + '</span></div>' +
           '<div class="sm">' + esc(s.kana) + '</div>' +
           '<div class="ad">' + esc(s.addr) + '</div>' +
-          (idx === 0 ? '<div class="acts4">' + convLink(s, 'card') + '</div>' : '') +
+          (s.seq === firstOpen ? '<div class="acts4">' + convLink(s, 'card') + '</div>' : '') +
           cargoBox(s, 'list') +
           '<div class="meta">' + '<span class="chip2 pay">' + esc(s.pay) + '</span>' +
             (s.memo ? '<span class="chip2 memo">📝 現地メモ</span>' : '') +
@@ -3025,8 +3141,8 @@ function boot(payload, pd, badPartner, bootNote){
           actRow(s) +
         '</div>' +
         '<div class="ord">' +
-          '<button class="up" type="button" data-move="' + s.seq + '" data-dir="-1" aria-label="上に移動" title="1つ上へ"' + (idx === 0 ? ' disabled' : '') + '>↑</button>' +
-          '<button class="dn" type="button" data-move="' + s.seq + '" data-dir="1" aria-label="下に移動" title="1つ下へ"' + (idx === list.length - 1 ? ' disabled' : '') + '>↓</button>' +
+          '<button class="up" type="button" data-move="' + s.seq + '" data-dir="-1" aria-label="上に移動" title="1つ上へ"' + (oi <= 0 ? ' disabled' : '') + '>↑</button>' +
+          '<button class="dn" type="button" data-move="' + s.seq + '" data-dir="1" aria-label="下に移動" title="1つ下へ"' + (oi === openNow.length - 1 ? ' disabled' : '') + '>↓</button>' +
         '</div>' +
         '</div></div>';
     });
@@ -3095,7 +3211,6 @@ function boot(payload, pd, badPartner, bootNote){
       b.classList.toggle('on', on);
       b.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
-    updateAutoClear();          // 🧹 最終便の全件完了なら30秒後に客先情報をクリア
   }
 
   // ---------- sheet ----------
@@ -3367,10 +3482,21 @@ function boot(payload, pd, badPartner, bootNote){
       if (nearSeq === seq) hideNear();
     }
     if (st.done && nDone() === ordered().length && ordered().length) toast('ぜんぶ配完！おつかれさまです');
-    else if (st.done[seq]) toast('✓ 配完にしました（地図の✓ピンで戻せます）');
+    else if (st.done[seq]) toast('✓ 配完にしました（グレーのカードは長押しで戻せます）');
     if (allDelivered()) guideOff();         // もう積み終わっているはずなので案内を消す
     draw(true);
     if (shSeq === seq) openSheet(seq);
+  }
+  // グレーアウトした配完済みカードを、長押しで配達中に戻す
+  function reviveDone(seq){
+    var s = bySeq[seq];
+    if (!s || !st.done[seq]) return;
+    delete st.done[seq];
+    save();
+    draw(true);
+    if (shSeq === seq) openSheet(seq);
+    toast('↩ ' + (s.family || s.name) + ' 様を配達中に戻しました');
+    try { if (navigator.vibrate) navigator.vibrate(18); } catch(e){}
   }
 
   // ---------- 📋 GODOOR用に住所をコピー ----------
@@ -3415,15 +3541,12 @@ function boot(payload, pd, badPartner, bootNote){
     return null;
   }
   function copyDoneMsg(){
+    // 全件配完のときだけ動く。コピーしてもリストは消さない（削除は「✅ すべて終わった」で）
+    if (!allDelivered()){ toast('まだ未配の荷物が残っています'); return; }
     var bn = benNo();
     var msg = bn ? (bn + '便完了しました。') : '配達完了しました。';
     copyText(msg, function(){
       toast('📋「' + msg + '」をコピーしました');
-      // 最終便：コピーまで済んだら客先情報をクリアして終了
-      if (FINAL && allDelivered()){
-        stopAutoClear();
-        setTimeout(function(){ purgeClientData('🧹 「' + msg + '」をコピーして、客先情報をクリアしました'); }, 1300);
-      }
     }, function(){ toast('コピーできませんでした。長押しで選択してください'); });
   }
   // 📋 GODOOR に貼る住所：建物名・号棟・部屋番号・様方は除いて「丁目・番地・号」まで
@@ -3465,6 +3588,24 @@ function boot(payload, pd, badPartner, bootNote){
   // ・短くても速い「右フリック」なら削除（指をサッと弾いても決まる）
   var SW_MIN = 72;      // これ以上ひいたら削除
   var SW_FLICK = 45;    // 右フリックとみなす最低距離（300ms以内・終盤も右向き）
+  // 🖐 配完済み（グレー）カードは 550ms の長押しで配達中に戻す
+  var LP_MS = 550;
+  var lp = {timer: null, seq: 0};
+  function lpCancel(){ if (lp.timer){ clearTimeout(lp.timer); lp.timer = null; } lp.seq = 0; }
+  function lpStart(el){
+    lpCancel();
+    if (!el || !el.classList.contains('done')) return;
+    var q = Number(el.dataset.seq) || 0;
+    if (!q) return;
+    lp.seq = q;
+    lp.timer = setTimeout(function(){
+      lp.timer = null;
+      var seq = lp.seq; lp.seq = 0;
+      if (!seq) return;
+      sw.clickAt = Date.now();            // 指を離したあとの click（詳細シート）は開かない
+      reviveDone(seq);
+    }, LP_MS);
+  }
   var sw = {el:null, card:null, seq:null, x0:0, y0:0, ux:0, uy:0,
             dx:0, mode:0, clickAt:0, t0:0, hist:[], top:false};
 
@@ -3483,6 +3624,7 @@ function boot(payload, pd, badPartner, bootNote){
     sw.el = el; sw.card = card; sw.seq = Number(el.dataset.seq);
     sw.x0 = x; sw.y0 = y; sw.ux = x; sw.uy = y; sw.dx = 0; sw.mode = 0;
     sw.t0 = Date.now(); sw.hist = [{t: sw.t0, x: x}];
+    lpStart(el);                                   // 配完済みカードは長押しで戻せる
     // カード上部（お名前・フリガナ・住所のあたり）＝ボタンの無いスワイプの主戦場
     var r = card.getBoundingClientRect();
     sw.top = !(target && target.closest &&
@@ -3493,6 +3635,7 @@ function boot(payload, pd, badPartner, bootNote){
     if (!sw.el) return;
     var dx = x - sw.x0, dy = y - sw.y0;
     sw.ux = x; sw.uy = y;
+    if (dx > 10 || dx < -10 || dy > 10 || dy < -10) lpCancel();   // 動いたら長押しはやめる
     if (sw.mode === 0){
       // 上部：小さな動きのうちから横方向の意思を確保し、iOS Safari に縦スクロールとして
       // タッチを奪われる（touchcancel）のを防ぐ。縦寄りの動きには触らない。
@@ -3536,6 +3679,7 @@ function boot(payload, pd, badPartner, bootNote){
     return (sw.ux - ref.x) >= 8;                 // 最後も右へ進んでいる
   }
   function swUp(){
+    lpCancel();
     if (!sw.el) return;
     var el = sw.el, card = sw.card, seq = sw.seq, dx = sw.dx, mode = sw.mode;
     var flick = (mode === 1) && swFlick();
@@ -3556,6 +3700,7 @@ function boot(payload, pd, badPartner, bootNote){
     setTimeout(function(){ deleteStop(seq); }, 170);
   }
   function swCancel(){
+    lpCancel();
     if (!sw.el) return;
     var el = sw.el, card = sw.card;
     swDrop();
@@ -3638,6 +3783,13 @@ function boot(payload, pd, badPartner, bootNote){
       : '👤 ' + (s.family || s.name) + ' 様を自分の担当に戻しました');
     try { if (navigator.vibrate) navigator.vibrate(10); } catch(e){}
   }
+  // 相方URLの有効期限：便の終了時刻。すでに過ぎている場合は共有時点から2時間（当日23:59まで）
+  function partnerExpiresAt(){
+    if (typeof EXP === 'number' && EXP > Date.now()) return EXP;
+    var day = dayStartAt(DATA.date, Date.now());
+    var dayEnd = new Date(day.getFullYear(), day.getMonth(), day.getDate(), 23, 59, 0, 0).getTime();
+    return Math.min(Date.now() + 2 * 3600 * 1000, dayEnd);
+  }
   // 相方担当の物件だけを、同じ鍵（#k=）で暗号化した専用URLを作る
   function partnerUrl(){
     return new Promise(function(resolve, reject){
@@ -3647,7 +3799,9 @@ function boot(payload, pd, badPartner, bootNote){
         date: DATA.date, dateLabel: DATA.dateLabel, weekday: DATA.weekday,
         course: DATA.course, time: DATA.time, store: DATA.store, storeSource: DATA.storeSource || '',
         partner: true, partnerOf: (DATA.course || '') + ' ' + (DATA.time || ''),
-        expiresAt: EXP,                     // ⏰ 便の終了時刻（これを過ぎたら相方側でも開けない）
+        // ⏰ 便の終了時刻（これを過ぎたら相方側でも開けない）。
+        //    終了時刻を過ぎてから共有したときは、相方がすぐ開けなくならないよう共有時点から最低2時間の余裕を持つ
+        expiresAt: partnerExpiresAt(),
         stops: offs.map(function(s){
           var o = {};
           for (var k in s){ if (k !== 'memo' && k !== 'memoBy' && k !== 'memoAt' && k !== 'park' && k !== 'door') o[k] = s[k]; }
@@ -3958,8 +4112,8 @@ function boot(payload, pd, badPartner, bootNote){
     if (e.target.closest('[data-copydone]')){ e.preventDefault(); copyDoneMsg(); return; }
     var of = e.target.closest('[data-off]');
     if (of){ e.preventDefault(); e.stopPropagation(); toggleOff(Number(of.dataset.off)); return; }
-    var wp = e.target.closest('[data-wipe]');
-    if (wp){ e.preventDefault(); e.stopPropagation(); askWipe(wp); return; }
+    var wp = e.target.closest('[data-finish]');
+    if (wp){ e.preventDefault(); e.stopPropagation(); askFinish(wp); return; }
     if (e.target.closest('#sharePart')){ e.preventDefault(); sharePartner(); return; }
     var nvp = e.target.closest('a.act.nav');
     if (nvp){
@@ -4073,9 +4227,9 @@ function boot(payload, pd, badPartner, bootNote){
     optimize();
     draw();
     if (shSeq != null) openSheet(shSeq);
-    var l = shown();
+    var firstOpen = openList()[0];
     toast(st.mode === 'far'
-      ? '🚀 遠い順：一番遠い' + (l[0] ? l[0].name + ' 様' : 'お宅') + 'から'
+      ? '🚀 遠い順：一番遠い' + (firstOpen ? firstOpen.name + ' 様' : 'お宅') + 'から'
       : '🚏 近場から：出発点に近い順');
     // 読み取り後のガイド①：順番を決めたら、次は載せアシストへ
     if (guideStep() === '1') guideSet(2);
@@ -4099,16 +4253,32 @@ function boot(payload, pd, badPartner, bootNote){
     this.value = '';
     if (files.length) scanFiles(files);
   });
-  document.getElementById('btReset').addEventListener('click', function(){
+  // ↩ 元に戻す（写真から読んだリストを消す）は、誤タップ防止のため2回タップで確定
+  var resetArmed = 0, resetTimer = null;
+  function disarmReset(){
+    if (resetTimer){ clearTimeout(resetTimer); resetTimer = null; }
+    resetArmed = 0;
+    var rb = document.getElementById('btReset');
+    if (rb){ rb.textContent = '↩ 元に戻す'; rb.classList.remove('armed'); }
+  }
+  function doReset(){
+    disarmReset();
     try {
       localStorage.removeItem(SCAN_KEY);
-      delete st.del;                       // スワイプで削除した案件も元に戻す
-      st.del = {};
-      save();
+      localStorage.removeItem(DAYKEY);        // 配完・削除の状態もいっしょに戻す
       var p = JSON.parse(localStorage.getItem(STORE_KEY) || 'null');
       if (p && p.date === DATA.date) localStorage.removeItem(STORE_KEY);
     } catch(e){}
+    driveListClear();                    // ☁️ ドライブのリストも空に（🅿️ メモは残す）
     location.reload();
+  }
+  document.getElementById('btReset').addEventListener('click', function(){
+    if (resetArmed && (Date.now() - resetArmed) < 6000){ doReset(); return; }
+    disarmReset();
+    resetArmed = Date.now();
+    this.textContent = '⚠ もう一度タップでリストを消去';
+    this.classList.add('armed');
+    resetTimer = setTimeout(disarmReset, 6000);
   });
   document.getElementById('lyrBtn').addEventListener('click', function(){
     if (!map) return;
@@ -4454,6 +4624,10 @@ function boot(payload, pd, badPartner, bootNote){
   }
   // 🔒 端末内の暗号化記録（駐車・玄関・メモ）だけを復号して戻す（共有シートは読まない）
   refreshLocalRecords(true);
+  // ☁️ 端末のリストが空なら、ドライブの固定エントリ（配達区間の中だけ）から戻す
+  restoreListFromDrive();
+  // ☁️ 写真から読んだリスト（新しい便）は、この時点でドライブの同じ1エントリへ上書き
+  if (fromScan) scheduleListSave();
   // ☁️ 先生のGoogleドライブの暗号文（ENC1:…）も読み、端末より新しければ取り込む
   driveFetchMemos();
   autoStore();
@@ -4480,8 +4654,7 @@ function boot(payload, pd, badPartner, bootNote){
     if (!lastFix || (Date.now() - lastFix.t) > 20000) refreshFix();
     else checkNear(lastFix);
   }, 15000);
-  // ⏰ 30秒おきに「便の終了時刻」を確かめる（過ぎていたら客先情報を全消去して空にする）
-  setInterval(checkExpiry, 30000);
+  // ⏰ 時間切れによる自動消去はしない（ユーザー決定：「すべて終わった」ボタンでだけ削除）
   // 便の終了で消したあとの知らせ／相方URLの期限切れの知らせ
   try {
     var purgeMsg = sessionStorage.getItem(PURGE_FLAG);
