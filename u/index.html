@@ -1035,7 +1035,7 @@
   <button id="undoBtn" type="button">元に戻す</button>
 </div>
 
-<script id="enc" type="application/json">{"v":1,"iv":"qy-6VFRqeik59Rn-","ct":"XS8SPPKXHZvZQXrg9xpaQo1a4KqxPNJzDZcp38zL-GXyefaYwsva9SMi2v4hy6ct2Xo2NQ9LiT0FukgbjSEUdzvENCxIx3JqoFgiBuAHUvj7D7ShX8Ftompndm-nnWmNgw1xpOikO3ALh1SAvFy0jPUgkiX2k_2voXwYX2zKOrS_NePbJCCLOjQhNGjA1zezybQrLS3DjyS1LoBMin7iTPM7pVa-nsnnrntqBgE-bpG6yUXhnV66KZ9x-eQ245eqJJxa6l5rbIe9NjSSgzJtC3j1Juh_GgtC-b3b2by0PO0H6ekoCCDeMHmrPcPGnojpEAYvbtbBeFanU3UbGX4uPFe5sTB0KasviZkT_FXj1SCOfuSRgiD1lOiWyWvpII1meoZFqJm5n3yWV7xcxbL4T_z_K55f0QiQ_gtE6o0aDP0u8NUhYqFXEEZYHhTgKfjjFIJuA0jI06wmtzeaivmHVsv1vEW6DbkyArEgvvQrIplQ-1Y_YfMMZN0NArzOAosCHvXs_6h75wcLEa6pzIngWulWhfRS6MDAftJlI5KIfbwFO4e8svrWZvRzEolzT-M"}</script>
+<script id="enc" type="application/json">{"v":1,"iv":"143jJ68363pomLuw","ct":"I-WT-GyYmmj3P3ltJHd901pIDSIeD7E0pFZlCGyresOTUOfuTWSYEkSg0IU1JEj3tNYgRSv91ZPgn1W731q1uVNkZZfTxEAWGwiaF6E8XONYrHK3uXWIXcR5I6fGvLOnDsX07VOrRqG67EfQlYiMERBh0Hwfumbremzm6-31eDb3amiWZJmcGmWpTyknPUBpdlol5teeG8RoqVmM5LVAu8WKKPhpQhUz-txVP_bmEMFPIpzo0qPP8rG8pHPnXFkOKGh_S1pQn3I6oSXUah0sPkb1zT7zZf7LHQWsaOgmYVsSK5Gurltpxy4VGJEtpY8_r1p9WjbtMVQLvkfPr-lS_Dfj-Z58EKO2az6_m9bWKiVNFgvTV6jop3KBdf4nDE_lIjlPP4rtQIHz6NJSwnN2kA-dWw8NzYReBB7WrimuVyUX3YmP-xvMGKso2K_glI2gD9oQu9y5BW9oGGsvetsmPUklA6JD18-AUEEUdyNqPCN7XSSqaFJR8v0h6E5h0gsiAt8ISUxcRQ4DPKwvuamDL1coiPNcCyw0Kwllfc9maALbPLQyQ1r7C3bE7ZmHaB0"}</script>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
 (function(){
@@ -3605,6 +3605,7 @@ function boot(payload, pd, badPartner, bootNote){
       html += '<div class="gmfoot' + (gall ? ' all' : '') + '" id="gmFoot">' +
         '<div class="gmsum" id="gmFootSum">📋 住所コピー ' + gcp + ' / ' + gtot + '件' +
           (gall ? '（ぜんぶコピー済み）' : '') + '</div>' +
+        '<button type="button" data-gomap="1" style="width:100%;min-height:46px;margin-bottom:8px;border:1.5px solid #38bdf8;border-radius:12px;background:#f0f9ff;color:#0369a1;font-size:14px;font-weight:800;cursor:pointer">🗺️ 地図でエリアを見る（ピンをタップで詳細）</button>' +
         '<button class="gmfinish" id="gmFinish" type="button" data-finish="1">' +
           '✅ すべて終わった（リストを削除して終了）</button>' +
         '<div class="gmsub">🔒 消えるのは配達リストだけです（🅿️駐車位置・📝メモは残ります）</div>' +
@@ -4092,12 +4093,20 @@ function boot(payload, pd, badPartner, bootNote){
     var s = bySeq[seq];
     if (!s) return;
     if (!String(s.addr || '').trim()){ toast('住所がありません'); return; }
+    var tot = ordered().length;
+    var wasAll = tot > 0 && nCopied() >= tot;
     copyText(godoorAddr(s.addr), function(){
       if (!st.gcopy[seq]){ st.gcopy[seq] = 1; save(); }
       gmPaintCard(seq);
       paintHead();
       syncGmFoot();
-      toast('📋 住所をコピーしました（グレー・長押しで戻せます）');
+      var nowAll = tot > 0 && nCopied() >= tot;
+      if (!wasAll && nowAll){
+        toast('🎉 全件コピー完了！地図のピンをタップで詳細が見られます');
+        setTimeout(function(){ setTab('map'); }, 450);
+      } else {
+        toast('📋 住所をコピーしました（グレー・長押しで戻せます）');
+      }
       try { if (navigator.vibrate) navigator.vibrate(12); } catch(e){}
     }, function(){
       toast('住所をコピーできませんでした。長押しで選択してください');
@@ -4671,6 +4680,7 @@ function boot(payload, pd, badPartner, bootNote){
     if (of){ e.preventDefault(); e.stopPropagation(); toggleOff(Number(of.dataset.off)); return; }
     var wp = e.target.closest('[data-finish]');
     if (wp){ e.preventDefault(); e.stopPropagation(); askFinish(wp); return; }
+    if (e.target.closest('[data-gomap]')){ e.preventDefault(); e.stopPropagation(); setTab('map'); return; }
     if (e.target.closest('#sharePart')){ e.preventDefault(); sharePartner(); return; }
     var nvp = e.target.closest('a.act.nav');
     if (nvp){
