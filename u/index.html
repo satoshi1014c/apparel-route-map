@@ -1039,7 +1039,7 @@
   <button id="undoBtn" type="button">元に戻す</button>
 </div>
 
-<script id="enc" type="application/json">{"v":1,"iv":"t7HSCF9Jua0vbZ_2","ct":"GEVW0LvcaEbhs_tP3K44j52_b6Lw6TAS81bSwC45q18tsQPrCtr80c4GRpQEGLrtjJ949sbNMYxgWrSQ0wDvFArNYaE7WG4M_Jw04UWAl9HowWZEn4SmlfLYNhm79WRsozuSpHyrGsCFO433pebgd60uShqNfogsgO5LUkU-bkzJQNQe0cvWocdLyIBOp8-qPFgPvxPJfaHMI2DhHFGB0-4wG8BSXk7hsZdeHkl6b2j6A9CQ_4jd1JJ4YdePqnWQ9fS6un788Wj3k0CIB1_TgzlUCmqd9AtnvhAkp7am-Qqz3vmT0_kTHjo-yiVdAy7OgD_ji-NrTfhvyvHG9abuxjK1EpSDAhyuZJoegznGO91lG8MlEfG3bzuxaw97FZvvSHTze-ToYIkGI2Bx_6r4FP3EZABVl7WeRBQJBm-TMHSyJCO37ly0HBwJ1RzxQER0UORpAdoHpLscd4-TX0gYVrgoJikf5xfLhVV64t6ImrSUw0fdMBAR6BWSLxFcXd-rOLuPPPkm8eJWNvROaX9JA-bqqDkc6Eu7lsOZdOdacd45NeC8gGbACtj_rOBMMD4"}</script>
+<script id="enc" type="application/json">{"v":1,"iv":"0UM4FC48q9-f7i7d","ct":"Ti5Ok3MXpSr9YlyNfPnKqqDpzgrd0iiszHfKqGeqWeAAxcWjBkLElt1g70sfWKW5jJSz3xmi8czqdqAzGnXH0X59JxhoOnMaQpNlCo7J-xJgIHmAOpq7QgxXEedshU3kRiOI0NLXQk6iXVpNgHoFnRQcS26VHimms8VLCRgM2JBO7PetFi7HXsniTGf6logEMiEJC-lZvWNVvN3clV3jnxiEfvPTNIj3W3Zh9K3A8iFs4fm9x1TxjpB8ZXqeb-d_5eYst_Hk30PJY2ILR1pXnu_MPOrbpygcy3gSVkoocOnpJsayF0nKFAefAaV7W-lM-7z2LuawiQrRrAWvc1iJbxn3ONLTTsKljmp1zj_lXmXDxJvmPoCq5QYHeEB8jUU_HddlnFtlb0LbS12VZphVuj4SJIRGGnRQkrENxUQiYl5CCaW4kg_SgPlPdrAp3-HoqAJuO6MTLX4mzIEOeCu0zBrnmkO-Yk2NZ1NwjwsUvtEn0iianq5DF6PXcOc1IPeSMlIDfY7DmCiWUXQ0pPVxU_h53bNbaWdD-FXCnVnCDhWQFk5bNXTm6neE0kePRPM"}</script>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
 (function(){
@@ -1631,8 +1631,8 @@ function boot(payload, pd, badPartner, bootNote){
   //   行のキー（nameKey）: 「店舗＋苗字＋正規化住所」の SHA-256（64桁hex・不可逆）
   //   メモ欄            : ENC1: + base64url( IV12 + AES-256-GCM( {v,p,d,m,t} ) )
   //   暗号鍵            : 同じ文字列から派生した SHA-256（この端末の暗号化ストアと同じ鍵）
-  // 便の終了時刻でこの端末の配達リストが消えても、ドライブ上の暗号文は残り、
-  // 次に同じお宅の伝票を読み込んだとき（他の端末・仲間の端末でも）復号して🅿️📍📝が戻る。
+  // 配達リストは端末の localStorage だけ（ドライブには保存しない）。
+  // 🅿️📍📝は、この端末に加えてドライブの暗号文にも残り、次に同じお宅の伝票を読み込むと復号して戻る。
   var driveState = 'idle';
   function addrIdOf(s){
     return sha256('anon-addr-v1\u0001' + storeKey() +
