@@ -3933,7 +3933,11 @@
   function planXc(drv){
     if (!XC_ON || !drv || !view) return;
     const key = xcKey();
-    if (!key){ xcPaint(); return; }
+    if (!key){
+      XC_STAT[''] = {state: 'err', n: 0, msg: '配達先を入れると踏切を避けます'};
+      xcPaint();
+      return;
+    }
     if (XC_DONE[key] || XC_WAIT[key]){ xcPaint(); return; }
     const ch = xcChainOf(drv);
     if (!ch || ch.chain.length < 2){
