@@ -3449,7 +3449,7 @@
   const XC_RAILS = {};           // key -> 線路の線分
   const XC_RETRY = {};           // key -> 1（取り直しは一度だけ）
   const XC_LEGS = {};            // key -> 区間ごとの踏切数（確認用）
-  let xcTok = 0, xcBypassBudget = 3;
+  let xcTok = 0, xcBypassBudget = 12;
   let xcLayer = null;
   function xcLayerOf(){                       // 地図の準備ができてから作る
     if (!xcLayer && map) xcLayer = L.layerGroup().addTo(map);
@@ -3636,7 +3636,7 @@
     Object.keys(acc).forEach(id => {
       const a = acc[id];
       // 線路の向きが分からない踏切は、近いだけでは数えない（取りこぼしより誤検知を避ける）
-      if (a.pos && a.neg) out[id] = {lat: a.c.clat, lon: a.c.clon, id: id};
+      if (a.pos && a.neg) out[id] = {lat: a.c.clat, lon: a.c.clon, br: a.c.br, id: id};
     });
     return out;
   }
@@ -3689,33 +3689,62 @@
     }).catch(() => { clearTimeout(timer); cb(null); });
   }
 
-  // 立体交差（橋・アンダーパス）で渡り直せるか、踏切の周りに経由地を置いて試す。
-  // Overpass で橋を探すと重いので、OSRM に「この点を通って」と頼むだけにする
-  // （橋・トンネルは OSRM が自分で選ぶ）。
-  function xcBypass(a, b, grid, c, baseDur, cb){
-    if (!c || xcBypassBudget <= 0) return cb(null);
-    xcBypassBudget--;
-    const rad = Math.PI / 180, ex = 111320 * Math.cos(c.lat * rad), ey = 110540, R = 450;
-    const vias = [];
-    for (let k = 0; k < 4; k++){
-      const th = k * 90 * rad;
-      vias.push({lat: c.lat + Math.cos(th) * R / ey, lon: c.lon + Math.sin(th) * R / ex});
-    }
-    let i = 0;
-    const next = () => {
-      if (i >= vias.length) return cb(null);
-      const w = vias[i++];
-      xcLegRoute([a, w, b], {}, cands => {
-        if (!cands || !cands.length) return next();
-        const t = cands[0], hits = xcNearLine(grid, t.line, XC_RADIUS);
-        if (!Object.keys(hits).length && t.dur <= baseDur + XC_MAX_EXTRA) return cb({line: t.line, n: 0, hits: {}});
-        next();
+  // 立体交差・跨線橋・アンダーパスで渡り直す。
+  // 踏切の線路に沿って ±600/1200/1800m ずらした所で線路を渡り直す（2点経由）と、
+  // 線路の左右へ ±300/600m ずらす（1点経由）を順に試し、踏切0回のルートを採る。
+  // 遠回りになってでも避ける（ユーザー方針：遠回りでもいいから回避）。
+  function xcRailPoint(c, t, n){
+    const th = (c.br >= 0 ? c.br : 0) * Math.PI / 180, rad = Math.PI / 180;
+    const ex = 111320 * Math.cos(c.lat * rad), ey = 110540;
+    const dx = Math.sin(th), dy = Math.cos(th);        // 線路方向（東,北）
+    return {lat: c.lat + (dy * n + dx * t) / ey, lon: c.lon + (dx * n - dy * t) / ex};
+  }
+  function xcSideOfPt(c, p){
+    if (!(c.br >= 0)) return 0;
+    const s = xcSideSign({lat: c.lat, lon: c.lon, br: c.br}, [p.lat, p.lon]);
+    return s > 0 ? 1 : (s < 0 ? -1 : 0);
+  }
+  function xcViaCands(c, b){
+    const sb = xcSideOfPt(c, b) || 1, out = [];
+    [600, 1200, 1800].forEach(t => {
+      [1, -1].forEach(sg => {
+        out.push([xcRailPoint(c, sg * t, 0), xcRailPoint(c, sg * t, sb * 300)]);
       });
+    });
+    [300, -300, 600, -600].forEach(n => out.push([xcRailPoint(c, 0, n)]));
+    return out;
+  }
+  function xcBypass(a, b, grid, c, cb){
+    if (!c || !(c.br >= 0) || xcBypassBudget <= 0) return cb(null);
+    xcBypassBudget--;
+    const cands = xcViaCands(c, b);
+    let i = 0, best = null, running = 0, stop = false;
+    const finish = () => cb(best);
+    const next = () => {
+      if (stop && running === 0) return finish();
+      while (!stop && running < 2 && i < cands.length){
+        const via = cands[i++];
+        running++;
+        xcLegRoute([a].concat(via).concat([b]), {}, rs => {
+          running--;
+          if (rs && rs.length){
+            const t = rs[0], hits = xcNearLine(grid, t.line, XC_RADIUS);
+            t.n = Object.keys(hits).length;
+            t.hits = hits;
+            if (!best || t.n < best.n || (t.n === best.n && t.dur < best.dur)) best = t;
+            if (t.n === 0) stop = true;              // 0回が見つかったら残りは打ち切る
+          }
+          if ((stop && running === 0) || (!stop && running === 0 && i >= cands.length)) finish();
+          else next();
+        });
+      }
+      if (!stop && running === 0 && i >= cands.length) finish();
     };
     next();
   }
-  // 踏切を渡る1区間を、踏切を通らない道に差し替える
-  function xcFixLeg(a, b, grid, baseN, cb){
+  // 踏切を渡る1区間を、踏切を通らない道に差し替える（0回になるまで最大4回）
+  function xcFixLeg(a, b, grid, baseN, cb, round){
+    round = round || 0;
     xcLegRoute([a, b], {alt: true}, cands => {
       if (!cands) return cb(null);
       let best = null;
@@ -3725,18 +3754,22 @@
         c.hits = hits;
         if (!best || c.n < best.n || (c.n === best.n && c.dur < best.dur)) best = c;
       });
-      if (best.n === 0 && best.dur <= cands[0].dur + XC_MAX_EXTRA)
-        return cb({line: best.line, n: 0, hits: {}});
-      // まだ渡るなら、踏切の周りの点を経由して立体交差で渡れるか試す
-      const one = best.n === 1 ? best.hits[Object.keys(best.hits)[0]] : null;
-      xcBypass(a, b, grid, one, cands[0].dur, r => {
-        if (r && r.n < best.n) return cb(r);
-        cb({line: best.line, n: best.n, hits: best.hits});
+      if (best.n === 0) return cb({line: best.line, n: 0, hits: {}});
+      const id = Object.keys(best.hits)[0];
+      xcBypass(a, b, grid, best.hits[id], r => {
+        if (!r) return cb({line: best.line, n: best.n, hits: best.hits});
+        if (r.n === 0) return cb({line: r.line, n: 0, hits: {}});
+        const left = Object.keys(r.hits || {})[0];
+        if (r.n < best.n && round < 3 && left && r.hits[left]){
+          return xcBypass(a, b, grid, r.hits[left], r2 => {
+            if (r2 && r2.n < r.n) return cb({line: r2.line, n: r2.n, hits: r2.hits});
+            cb({line: r.line, n: r.n, hits: r.hits});
+          });
+        }
+        cb({line: r.line, n: r.n, hits: r.hits});
       });
     });
   }
-
-  // 踏切ノードを線路ごとの鎖にまとめ、直線で近似する（左右判定用）
   function xcChains(pts){
     const n = pts.length, used = new Array(n).fill(false), out = [];
     for (let i = 0; i < n; i++){
@@ -3914,7 +3947,6 @@
         const curN = cur.n || 0;
         // 踏切が減り、かつ遠回りしすぎない並びだけ採用する
         if (newN >= curN) return;
-        if (cur.dur && res.dur > cur.dur + 240) return;
         const newLine = line.slice();
         ord.forEach((idx, k) => { newLine[todoPos[k]] = todo[idx]; });
         XC_ORDER[sig] = newLine.map(ptKey);
@@ -4000,7 +4032,9 @@
           const hits = xcNearLine(grid, L.line, XC_RADIUS);
           const ids = Object.keys(hits).filter(id => !seen[id]);
           ids.forEach(id => { seen[id] = 1; });
-          legs.push({a: a, b: b, n: ids.length, hits: hits, ids: ids});
+          const own = {};                      // この区間に割り当てた踏切だけ（重複を数えない）
+          ids.forEach(id => { own[id] = hits[id]; });
+          legs.push({a: a, b: b, n: ids.length, hits: own, ids: ids});
         }
         XC_LEGS[key] = legs.map(l => ({a: [+l.a.lat.toFixed(5), +l.a.lon.toFixed(5)],
                                       b: [+l.b.lat.toFixed(5), +l.b.lon.toFixed(5)],
@@ -4072,7 +4106,7 @@
     const key = xcKey();
     delete XC_DONE[key];
     delete XC_STAT[key];
-    xcBypassBudget = 3;
+    xcBypassBudget = 12;
     xcPaint();
     toast('🚧 踏切を避けたルートと配達順に組み直します');
     draw(current, {fit: false, road: false});
