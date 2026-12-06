@@ -1010,15 +1010,15 @@
       <button class="x" id="cfgX" type="button" aria-label="閉じる">✕</button>
     </div>
     <div class="cfgrow">
-      <div class="cfgl">🔒 保存先（既定：この端末の中だけ）</div>
-      <div class="cfgd">配達リスト・🅿️駐車位置・📝メモは、暗号化して<b>この端末の中だけ</b>に保存しています。
-        ほかの人のスプレッドシートには書き込みません。</div>
+      <div class="cfgl">🔒 保存先（配達リストはこの端末の中だけ）</div>
+      <div class="cfgd">配達リスト（配完・順番も）は、暗号化して<b>この端末の中だけ</b>に保存します。ほかの端末とは同期しません。<br>
+        🅿️駐車位置・📝メモは、この端末に加えて、下の「自分のGoogleドライブ」を設定した場合は自分のドライブにも暗号化して保存します。ほかの人のスプレッドシートには書き込みません。</div>
     </div>
     <div class="cfgrow">
-      <div class="cfgl">☁️ 自分のGoogleドライブに保存（任意）</div>
+      <div class="cfgl">☁️ 自分のGoogleドライブに保存（任意・🅿️📝のみ）</div>
       <div class="cfgd">自分で用意したGAS（Google Apps Script）のURLとトークンを入れた人だけ、
-        その人のGoogleドライブに保存・復元します（機種変更などに備える）。<br>
-        <b>空にすると端末内だけに戻ります。</b></div>
+        🅿️駐車位置・📝メモをその人のGoogleドライブに保存・復元します（同じお宅の伝票を次に読み込むと戻ります）。<br>
+        <b>配達リストはドライブに保存しません。空にするとこの端末の中だけに戻ります。</b></div>
       <input id="cfgUrl" type="url" inputmode="url" placeholder="https://script.google.com/macros/s/…/exec" autocomplete="off" spellcheck="false">
       <input id="cfgTok" type="text" placeholder="トークン" autocomplete="off" spellcheck="false">
       <div class="cfgbtns">
@@ -1039,7 +1039,7 @@
   <button id="undoBtn" type="button">元に戻す</button>
 </div>
 
-<script id="enc" type="application/json">{"v":1,"iv":"143jJ68363pomLuw","ct":"I-WT-GyYmmj3P3ltJHd901pIDSIeD7E0pFZlCGyresOTUOfuTWSYEkSg0IU1JEj3tNYgRSv91ZPgn1W731q1uVNkZZfTxEAWGwiaF6E8XONYrHK3uXWIXcR5I6fGvLOnDsX07VOrRqG67EfQlYiMERBh0Hwfumbremzm6-31eDb3amiWZJmcGmWpTyknPUBpdlol5teeG8RoqVmM5LVAu8WKKPhpQhUz-txVP_bmEMFPIpzo0qPP8rG8pHPnXFkOKGh_S1pQn3I6oSXUah0sPkb1zT7zZf7LHQWsaOgmYVsSK5Gurltpxy4VGJEtpY8_r1p9WjbtMVQLvkfPr-lS_Dfj-Z58EKO2az6_m9bWKiVNFgvTV6jop3KBdf4nDE_lIjlPP4rtQIHz6NJSwnN2kA-dWw8NzYReBB7WrimuVyUX3YmP-xvMGKso2K_glI2gD9oQu9y5BW9oGGsvetsmPUklA6JD18-AUEEUdyNqPCN7XSSqaFJR8v0h6E5h0gsiAt8ISUxcRQ4DPKwvuamDL1coiPNcCyw0Kwllfc9maALbPLQyQ1r7C3bE7ZmHaB0"}</script>
+<script id="enc" type="application/json">{"v":1,"iv":"t7HSCF9Jua0vbZ_2","ct":"GEVW0LvcaEbhs_tP3K44j52_b6Lw6TAS81bSwC45q18tsQPrCtr80c4GRpQEGLrtjJ949sbNMYxgWrSQ0wDvFArNYaE7WG4M_Jw04UWAl9HowWZEn4SmlfLYNhm79WRsozuSpHyrGsCFO433pebgd60uShqNfogsgO5LUkU-bkzJQNQe0cvWocdLyIBOp8-qPFgPvxPJfaHMI2DhHFGB0-4wG8BSXk7hsZdeHkl6b2j6A9CQ_4jd1JJ4YdePqnWQ9fS6un788Wj3k0CIB1_TgzlUCmqd9AtnvhAkp7am-Qqz3vmT0_kTHjo-yiVdAy7OgD_ji-NrTfhvyvHG9abuxjK1EpSDAhyuZJoegznGO91lG8MlEfG3bzuxaw97FZvvSHTze-ToYIkGI2Bx_6r4FP3EZABVl7WeRBQJBm-TMHSyJCO37ly0HBwJ1RzxQER0UORpAdoHpLscd4-TX0gYVrgoJikf5xfLhVV64t6ImrSUw0fdMBAR6BWSLxFcXd-rOLuPPPkm8eJWNvROaX9JA-bqqDkc6Eu7lsOZdOdacd45NeC8gGbACtj_rOBMMD4"}</script>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
 (function(){
@@ -1116,12 +1116,13 @@ decrypt(keyB64).then(function(payload){
 // ---------- app ----------
 function boot(payload, pd, badPartner, bootNote){
   var API = payload.api || null;
-  // ---------- ☁️ 保存先は「その人のGoogleドライブ」だけ ----------
+  // ---------- ☁️ 保存先（他の人と混ざらない） ----------
   //  汎用版は他の人も使う想定。既存の共有GAS（別の現場のスプレッドシート）には
-  //  他人のリスト・駐車位置・メモを一切書き込まない。
-  //  ・既定：この端末の中だけに暗号化して保存（localStorage）
+  //  他人の駐車位置・メモを一切書き込まない。
+  //  ・配達リスト（写真から読んだリスト・配完・順番）は、この端末の中だけ（localStorage）。
+  //    ドライブへの保存・ドライブからの復元はしない。
   //  ・⚙ で「自分のGAS（自分のGoogleドライブ）URL＋トークン」を入れた人だけ、
-  //    その人のGASに上書き保存・復元する（SYNC）。
+  //    🅿️駐車位置・📝メモをその人のGASに保存・復元する（SYNC）。
   //  ・写真読み取りは、SYNC があればそれを、無ければ共通の読み取りAPI（scan のみ）を使う。
   var SYNC_KEY = 'c_sync_v1';
   var SYNC = null;
@@ -1266,8 +1267,6 @@ function boot(payload, pd, badPartner, bootNote){
       kill.forEach(function(k){ try { localStorage.removeItem(k); } catch(e){} });
       try { sessionStorage.setItem(PURGE_FLAG, noteMsg || '1'); } catch(e){}
     } catch(e){}
-    // ☁️ ドライブのリスト（固定1エントリ）も空にする。相方の端末からは消さない
-    if (!PARTNER) driveListClear();
     location.reload();
   }
   if (bootNote === 'partner-expired'){
@@ -1317,7 +1316,6 @@ function boot(payload, pd, badPartner, bootNote){
   function save(){
     if (!STOPS.length) return;
     try { localStorage.setItem(DAYKEY, JSON.stringify(st)); } catch(e){}
-    scheduleListSave();            // ☁️ 配完・順番・削除の変化をドライブの固定1エントリへ（暗号化）
   }
 
   // ---------- 🗂 表示モード（🗺️ フルナビ版 ⇄ 📋 GODOOR簡素版） ----------
@@ -1742,116 +1740,6 @@ function boot(payload, pd, badPartner, bootNote){
       if (!n) return 0;
       writeParkStore(store);
       return refreshLocalRecords(true).then(function(){ return n; });
-    });
-  }
-
-  // ---------- ☁️ 配達中のリスト（DATA＋配完状況）をドライブの固定1エントリに暗号化保存 ----------
-  // ・ゴミを溜めない：保存先はシート（_active_list）の同じセルだけで、新しいファイルは作らない。
-  // ・便の終了時（「✅ すべて終わった」・↩ 元に戻す）に clear_list で空にする。
-  // ・🅿️駐車位置・📝メモの共有（save_memo / get_memos の行）とは完全に別の場所なので触らない。
-  // ・復号できるのは URL の #k=… を持つ端末だけ（鍵は URL にだけある）。
-  var listSyncTimer = null, listSyncBusy = false, listSyncAgain = false, listDriveWarned = false;
-  function listCryptoKey(usages){
-    return crypto.subtle.importKey('raw', b64u(keyB64), {name: 'AES-GCM'}, false, usages || ['encrypt', 'decrypt']);
-  }
-  function activeListPayload(){
-    var d = {};
-    for (var k in DATA){ d[k] = DATA[k]; }
-    d.stops = (DATA.stops || []).map(function(x){
-      var o = {};
-      for (var k2 in x){
-        if (k2 === 'memo' || k2 === 'memoBy' || k2 === 'memoAt' || k2 === 'park' || k2 === 'door') continue;
-        o[k2] = x[k2];
-      }
-      return o;
-    });
-    return {vL: 1, data: d, st: st, expiresAt: EXP, savedAt: Date.now()};
-  }
-  function driveListSave(){
-    if (PARTNER || !SYNC || !CRYPT_OK || !keyB64 || !STOPS.length) return Promise.resolve(false);
-    if (listSyncBusy){ listSyncAgain = true; return Promise.resolve(false); }
-    listSyncBusy = true;
-    var body = '';
-    try { body = JSON.stringify(activeListPayload()); } catch(e){ listSyncBusy = false; return Promise.resolve(false); }
-    return listCryptoKey(['encrypt']).then(function(key){
-      var iv = crypto.getRandomValues(new Uint8Array(12));
-      return crypto.subtle.encrypt({name: 'AES-GCM', iv: iv}, key, TEXT.encode(body)).then(function(ct){
-        var all = new Uint8Array(12 + ct.byteLength);
-        all.set(iv, 0); all.set(new Uint8Array(ct), 12);
-        return fetch(SYNC.url, {
-          method: 'POST',
-          headers: {'Content-Type': 'text/plain;charset=utf-8'},
-          redirect: 'follow',
-          body: JSON.stringify({token: SYNC.token, action: 'save_list',
-            blob: 'ENCL1:' + b64ue(all), at: Date.now()})
-        });
-      });
-    }).then(function(res){ return res.json(); }).then(function(j){
-      listSyncBusy = false;
-      if (listSyncAgain){ listSyncAgain = false; scheduleListSave(); }
-      if (j && j.ok) return true;
-      // 古いGAS（save_list 未対応）なら、一度だけ知らせる
-      if (j && j.error === 'action' && !listDriveWarned){
-        listDriveWarned = true;
-        setTimeout(function(){ toast('☁️ ドライブ保存はGASの更新後に使えます'); }, 1500);
-      }
-      return false;
-    }, function(){ listSyncBusy = false; return false; });
-  }
-  function scheduleListSave(){
-    if (PARTNER || !SYNC || !STOPS.length || !CRYPT_OK) return;
-    if (listSyncTimer) clearTimeout(listSyncTimer);
-    listSyncTimer = setTimeout(function(){ listSyncTimer = null; driveListSave(); }, 1200);
-  }
-  function driveListFetch(){
-    if (!SYNC || !CRYPT_OK || !keyB64) return Promise.resolve(null);
-    var u = SYNC.url + '?token=' + encodeURIComponent(SYNC.token) + '&action=get_list';
-    return fetch(u, {cache: 'no-store'}).then(function(res){ return res.json(); }).then(function(j){
-      if (!j || !j.ok) return null;
-      var blob = String(j.blob || '');
-      if (blob.indexOf('ENCL1:') !== 0) return null;
-      var raw = b64u(blob.slice(6));
-      if (raw.length < 20) return null;
-      return listCryptoKey(['decrypt']).then(function(key){
-        return crypto.subtle.decrypt({name: 'AES-GCM', iv: raw.slice(0, 12)}, key, raw.slice(12));
-      }).then(function(buf){ return JSON.parse(new TextDecoder().decode(buf)); });
-    }).catch(function(){ return null; });
-  }
-  // ドライブの固定エントリ（リスト）を空にする。🅿️メモの行には触らない
-  function driveListClear(){
-    if (!SYNC) return Promise.resolve(false);
-    try {
-      return fetch(SYNC.url, {
-        method: 'POST',
-        headers: {'Content-Type': 'text/plain;charset=utf-8'},
-        redirect: 'follow',
-        keepalive: true,
-        body: JSON.stringify({token: SYNC.token, action: 'clear_list'})
-      }).then(function(res){ return res.json(); }).then(function(j){ return !!(j && j.ok); },
-               function(){ return false; });
-    } catch(e){ return Promise.resolve(false); }
-  }
-  // 端末にリストが無いとき：ドライブの固定エントリから戻す（便の配達区間の中だけ）
-  function restoreListFromDrive(){
-    if (PARTNER || STOPS.length || fromScan) return;
-    driveListFetch().then(function(p){
-      if (!p || !p.data || !Array.isArray(p.data.stops) || !p.data.stops.length) return;
-      var ex = (typeof p.expiresAt === 'number') ? p.expiresAt : p.data.expiresAt;
-      if (typeof ex === 'number' && !(ex > Date.now())){
-        // 便の時間帯が終わったものは戻さない。ドライブの固定エントリは空にする（ゴミを残さない）
-        driveListClear();
-        return;
-      }
-      try {
-        localStorage.setItem('c_scan_v1', JSON.stringify({at: Date.now(), data: p.data}));
-        if (p.st && p.st.order){
-          localStorage.setItem('c_' + String(p.data.date || 'day') + '_' + String(p.data.course || '') + '_v1',
-            JSON.stringify(p.st));
-        }
-        localStorage.setItem(EXP_KEY, JSON.stringify({expiresAt: ex, date: p.data.date || '', course: p.data.course || ''}));
-      } catch(e){ return; }
-      toast('☁️ ドライブから配達中のリストを戻しました');
-      setTimeout(function(){ location.reload(); }, 900);
     });
   }
 
@@ -3201,8 +3089,8 @@ function boot(payload, pd, badPartner, bootNote){
 
   // ---------- ✅ 全件配完後の「すべて終わった」で削除 ----------
   // 🔒 勝手な自動消去はしない（ユーザー決定：時間切れ・30秒カウント・コピー後も消さない）。
-  //    全件配完のあと、本人が「✅ すべて終わった」を押したときだけ、端末のリストと
-  //    ドライブのリスト（固定1エントリ）を削除する。🅿️駐車位置・📝メモは絶対に残す。
+  //    全件配完のあと、本人が「✅ すべて終わった」を押したときだけ、端末のリストを削除する。
+  //    🅿️駐車位置・📝メモは絶対に残す。
   function allDelivered(){
     var list = ordered();
     return STOPS.length > 0 && list.length > 0 && nDone() === list.length;
@@ -4958,7 +4846,7 @@ function boot(payload, pd, badPartner, bootNote){
     syncSave();
     cfgPaint();
     m.textContent = '☁️ 自分のGoogleドライブに保存する設定にしました';
-    toast('☁️ 自分のドライブに保存します（自分のGAS）');
+    toast('☁️ 🅿️駐車位置・📝メモを自分のドライブに保存します');
   });
   document.getElementById('cfgOff').addEventListener('click', function(){
     SYNC = null; syncSave(); cfgPaint();
@@ -4981,7 +4869,6 @@ function boot(payload, pd, badPartner, bootNote){
       var p = JSON.parse(localStorage.getItem(STORE_KEY) || 'null');
       if (p && p.date === DATA.date) localStorage.removeItem(STORE_KEY);
     } catch(e){}
-    driveListClear();                    // ☁️ ドライブのリストも空に（🅿️ メモは残す）
     location.reload();
   }
   document.getElementById('btReset').addEventListener('click', function(){
@@ -5403,6 +5290,10 @@ function boot(payload, pd, badPartner, bootNote){
   applyGm(false);                 // 🗂 前回の表示モード（フル／GODOOR簡素版）を復元
   if (isSelfOrder() && !st.manual) applyPaperOrder();   // ✋ マニュアル＝紙・画面の順が初期
   if (isSimple()) setTab('list');
+  // 📱 写真を読んでリストを表示するこの瞬間に、端末（localStorage）へ同期保存する。
+  //   配完・順番の器（st）まで含めて書く。setTimeout などの遅延は挟まない。
+  //   クラウド（ドライブ）への保存・復元はしない（リストはこの端末の中だけ）。
+  if (fromScan) save();
   draw();
   if (window.L) setTimeout(function(){ if (map) map.invalidateSize(); }, 120);
 
@@ -5413,6 +5304,7 @@ function boot(payload, pd, badPartner, bootNote){
   }
   if (fromScan){
     setTab('list');                  // 読み取った直後はリスト（次の動作の案内が見える側）で開く
+    save();                          // 📱 表示したこの瞬間に端末へ同期保存（配完・順番の器も含めて。遅延なし）
     document.getElementById('btReset').hidden = false;
     if (cachedScan && (Date.now() - (cachedScan.at || 0)) < 180000){
       setTimeout(function(){ toast('📷 写真から ' + STOPS.length + '件 読み取りました'); }, 500);
@@ -5431,10 +5323,10 @@ function boot(payload, pd, badPartner, bootNote){
   }
   // 🔒 端末内の暗号化記録（駐車・玄関・メモ）だけを復号して戻す（共有シートは読まない）
   refreshLocalRecords(true);
-  // ☁️ 端末のリストが空なら、ドライブの固定エントリ（配達区間の中だけ）から戻す
-  restoreListFromDrive();
-  // ☁️ 写真から読んだリスト（新しい便）は、この時点でドライブの同じ1エントリへ上書き
-  if (fromScan) scheduleListSave();
+  // 📱 配達リスト（DATA・配完・順番・削除）は、この端末の localStorage だけで持ち回る。
+  //   クラウドへの保存・クラウドからの復元はしない（リンクを開いた端末のリストを勝手に書き換えない）。
+  //   「✅ すべて終わった」を押したときだけ localStorage から消える。
+  //   共有するのは🅿️駐車位置と📝メモ（下の driveFetchMemos）だけ。
   // ☁️ 自分のGoogleドライブの暗号文（ENC1:…）も読み、端末より新しければ取り込む
   driveFetchMemos();
   autoStore();
