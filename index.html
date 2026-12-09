@@ -1415,13 +1415,40 @@
     save();
   }
   // ---------- 🚪 不在（後回し） ----------
-  // 現場に居ないときは「今は飛ばして、未配達の一番最後に回す」。配完（done）にも
+  // 現場に居ないときは「今は飛ばして、同じエリアの残りの最後に回す」。配完（done）にも
   // スキップ（荷物なし）にも数えない、第三の状態。押した順（連番＝タイムスタンプ）を
   // 保存して、不在どうしでも後に押したものがさらに後ろに並ぶようにする。
   function isAbsent(did, stop){ return !!(stop && store.absent[did] && store.absent[did][sidOf(stop)]); }
   function absentAt(did, stop){
     const m = store.absent[did];
     return (m && Number(m[sidOf(stop)])) || 0;
+  }
+  // 「同じエリア」の判定（不在を同エリアの最後へ回すため）。住所（東京都○○区△△町…）から
+  // 区と町名を取り出し、区が同じで町名も同じ（または頭が共通：日本橋大伝馬町／日本橋小伝馬町）
+  // なら同じエリアとみなす。日本橋で不在にした荷物が東上野まで行った後に回ってくる、といった
+  // 遠回りを防ぐための決まりで、距離は「離れすぎていないか」の歯止めとしてだけ使う。
+  const ABSENT_AREA_R = 1000;    // 不在の現場から 1.0km 以内だけを同エリアの候補にする
+  const ABSENT_STEP_R = 800;     // 同エリア内でも、続く現場どうしが 800m を超えたら別エリア
+  function areaOf(stop){
+    if (!stop) return {ward: '', town: ''};
+    if (stop._area) return stop._area;
+    const a = String(stop.addr || '').replace(/^東京都/, '');
+    let ward = '', town = '';
+    const m = a.match(/^([^0-9０-９\s]{1,6}?[区市])([^0-9０-９\s]*)/);
+    if (m){ ward = m[1]; town = m[2]; }
+    else { town = a.replace(/[0-9０-９].*$/, ''); }
+    stop._area = {ward: ward, town: town};
+    return stop._area;
+  }
+  function sameArea(a, b){
+    const A = areaOf(a), B = areaOf(b);
+    if (!A.town || !B.town) return false;               // 住所が読めないときは同エリア扱いしない
+    if (A.ward && B.ward && A.ward !== B.ward) return false;
+    if (A.town === B.town) return true;
+    const n = Math.min(A.town.length, B.town.length);
+    let i = 0;
+    while (i < n && A.town.charAt(i) === B.town.charAt(i)) i++;
+    return i >= 2;
   }
   function setAbsent(did, stop, on){
     if (!stop) return false;
@@ -1442,22 +1469,31 @@
     return on;
   }
   // 行の「不在」ボタン・スワイプ・詳細シートから共通で呼ぶ（トースト＋描き直しまで）
+  // 戻り値: {same: すでにその状態だった, moved: 同エリアの最後へ移ったか}
   function absentByButton(stop, on){
-    if (!stop) return;
+    if (!stop) return null;
     const was = isAbsent(current.id, stop);
     if (on === was){
       toast(on ? '🚪 すでに不在です（↩戻すで戻せます）' : '通常の未配達に戻っています');
-      return;
+      return {same: true, moved: false};
     }
     if (on && isDone(current.id, stop)){
       toggleDone(current.id, stop);       // 配完から不在へは、まず完了を取り消す
     }
+    const before = stop.seq;
     setAbsent(current.id, stop, on);
-    toast(on ? '🚪 ' + compSummary(stop) + ' を不在にしました（未配達の一番最後に回します）'
-             : '↩ ' + compSummary(stop) + ' を不在から戻しました');
     draw(current, {fit:false});
+    const moved = on && stop.seq !== before;      // 並びの「同エリアの最後」へ移った
+    if (on){
+      toast(moved
+        ? '🚪 ' + compSummary(stop) + ' を不在にしました（同エリアの最後に回します）'
+        : '🚪 ' + compSummary(stop) + ' を不在にしました（同エリアに残りがないのでこの位置のまま）');
+    } else {
+      toast('↩ ' + compSummary(stop) + ' を不在から戻しました');
+    }
     fit();                                   // 残りの未配達（不在含む）にズーム
     try { if (navigator.vibrate) navigator.vibrate(on ? 18 : 10); } catch(e){}
+    return {same: false, moved: moved};
   }
   // older versions saved the check under the stop's position (1..n): move those onto the stop key
   (function migrateDone(){
@@ -2646,7 +2682,7 @@
       line.forEach((s, i) => { if (!isDone(did, s) && sides[i] && sides[i].side === 'R') bad.push(i); });
       if (gotLine) draw(current, {fit: false, road: false}); else renderList();
       if (!bad.length || CURB_FIXED[view.sig] || manualActive(did)) return;   // 手で並べた順は変えない
-      // 🚪 不在（後回し）は「未配達の一番最後」に固定する決まりを、逆車防止でも崩さない
+      // 🚪 不在（後回し）は「同じエリアの最後」に固定する決まりを、逆車防止でも崩さない
       if (line.some(s => !isDone(did, s) && isAbsent(did, s))) return;
       // 幾何だけで候補を絞る（回り込む到着には 400m 相当のペナルティ）
       const todoPos = [], cur = [];
@@ -3202,16 +3238,48 @@
     // 手で ⁍↓ した並び（コースごと。座標キーの配列）があれば、それをいちばん優先する
     line = applyManual(drv.id, line);
     if (XC_ON && sig && XC_ORDER[sig]) line = xcApplyOrder(XC_ORDER[sig], line);   // 🚧 踏切を渡らない順    line = applyManual(drv.id, line);
-    // 🚪 不在（後回し）は未配達の「一番最後」へ。押した順に、すでに不在のものの後ろへ並べる。
-    // 配完済みのストップは元の位置（＝番号）を保ったまま、未配達の枠だけを詰め替える。
+    // 🚪 不在（後回し）は「同じエリアの残りの最後」へ回す。日本橋で不在にしたら日本橋の
+    // 残りを配り終えたところ（別エリアへ移る直前）に来て、東上野まで行ってから戻る遠回りを
+    // しないようにするための決まり。
+    // ・元の位置から後ろを見て、同エリア（sameArea）の未配達が続く範囲の、最後の直後へ移す
+    // ・同エリアの後ろに未配達が無ければ、その場に残す（離れた別エリアの後ろへは飛ばさない）
+    // ・同エリアに複数の不在があれば、押した順（absentAt）に末尾へ並べる
+    // ・配完済みのストップは元の位置（＝番号）を保ったまま、未配達の枠だけを詰め替える
     {
       const undone = line.filter(s => !isDone(drv.id, s));
       const absents = undone.filter(s => isAbsent(drv.id, s))
         .sort((a, b) => absentAt(drv.id, a) - absentAt(drv.id, b));
       if (absents.length){
-        const refill = undone.filter(s => !isAbsent(drv.id, s)).concat(absents);
+        const work = undone.filter(s => !isAbsent(drv.id, s));   // 通常の未配達の並び
+        const placed = new Set();                               // この回で同エリア末尾へ置いた不在
+        absents.forEach(a => {
+          const idx = undone.indexOf(a);
+          // 後ろへ、同エリアの未配達が続く範囲をたどる（不在はまたいで先を見る）
+          let prev = a, anchor = null;
+          for (let k = idx + 1; k < undone.length; k++){
+            const s = undone[k];
+            if (isAbsent(drv.id, s)) continue;
+            if (!sameArea(a, s) || havDist(a, s) > ABSENT_AREA_R || havDist(prev, s) > ABSENT_STEP_R) break;
+            anchor = s; prev = s;
+          }
+          let at;
+          if (anchor){
+            at = work.indexOf(anchor) + 1;
+            // 同じ場所に先に置いた不在があれば、そのすぐ後ろ（押した順）
+            while (at < work.length && placed.has(work[at])) at++;
+          } else {
+            // 同エリアに後ろが無い → 元の位置に残す（別エリアの後ろへ飛ばさない）
+            at = work.length;
+            for (let k = idx + 1; k < undone.length; k++){
+              const j = work.indexOf(undone[k]);
+              if (j >= 0){ at = j; break; }
+            }
+          }
+          work.splice(at, 0, a);
+          placed.add(a);
+        });
         let qi = 0;
-        line = line.map(s => isDone(drv.id, s) ? s : refill[qi++]);
+        line = line.map(s => isDone(drv.id, s) ? s : work[qi++]);
       }
     }
     line.forEach((s, i) => { s.seq = i + 1; });
@@ -3242,9 +3310,9 @@
     const i = todo.findIndex(s => s.seq === seq);
     const j = i + dir;
     if (i < 0 || j < 0 || j >= todo.length) return;
-    // 🚪 不在の現場は「一番最後」に固定。不在の行とは入れ替えない（↩戻すと並べ替えできる）
+    // 🚪 不在の現場は「同じエリアの最後」に固定。不在の行とは入れ替えない（↩戻すと並べ替えできる）
     if (isAbsent(current.id, todo[i]) !== isAbsent(current.id, todo[j])){
-      toast('🚪 不在の現場は一番最後に固定です（↩戻すと並べ替えできます）');
+      toast('🚪 不在の現場は同じエリアの最後に固定です（↩戻すと並べ替えできます）');
       return;
     }
     const a = ptKey(todo[i]), b = ptKey(todo[j]);
@@ -3946,7 +4014,7 @@
     const todoPos = [], todo = [];
     line.forEach((s, i) => { if (!isD(s)){ todoPos.push(i); todo.push(s); } });
     if (todo.length < 3 || todo.length > 13) return;
-    if (todo.some(s => isAbsent(drv.id, s))) return;      // 不在は一番最後に固定（既存の決まり）
+    if (todo.some(s => isAbsent(drv.id, s))) return;      // 不在は同じエリアの最後に固定（既存の決まり）
     const from = startPtFor(drv);
     if (!from) return;
     const sides = xcSides(key, todo);
@@ -4220,10 +4288,9 @@
     }).join('');
     // 📍 配達順 shows only what is left to deliver: a ✅ 配達完了 stop leaves the list
     // (its grey ✓ pin on the map still opens the sheet, where the check can be undone)
-    // 🚪 不在（後回し）の現場は未配達の一番最後に「不在」の区切りでまとめる。
+    // 🚪 不在（後回し）の現場は、planStops() が「同じエリアの最後」に並べ直しているので、
+    // ここでは未配達をそのまま配達順（seq 順）で1本に描く（不在の行はアンバー色＋🚪バッジ）。
     const todoRows = view.stops.filter(s => !s.skip && !isDone(current.id, s));
-    const normRows = todoRows.filter(s => !isAbsent(current.id, s));
-    const absRows = todoRows.filter(s => isAbsent(current.id, s));
     const rowOf = (s, idx, kind) => {
       const comp = compSummary(s);
       const multi = pieces(s) > 1 ? '<span class="multi">×' + pieces(s) + '</span>' : '';
@@ -4236,8 +4303,8 @@
         ? '<button class="abd" type="button" data-absdone="' + s.seq + '" aria-label="配達完了にする" title="配達完了にする">✅配完</button>' +
           '<button class="ab" type="button" data-abs="' + s.seq + '" data-absval="0" aria-label="不在を戻す" title="不在を戻す（通常の未配達へ）">↩戻す</button>'
         : '<button class="up" type="button" data-move="' + s.seq + '" data-dir="-1" aria-label="上に移動" title="1つ上へ"' + (idx === 0 ? ' disabled' : '') + '>↑</button>' +
-          '<button class="dn" type="button" data-move="' + s.seq + '" data-dir="1" aria-label="下に移動" title="1つ下へ"' + (idx === normRows.length - 1 ? ' disabled' : '') + '>↓</button>' +
-          '<button class="ab" type="button" data-abs="' + s.seq + '" data-absval="1" aria-label="不在にして一番最後へ回す" title="不在（後回し）">不在</button>';
+          '<button class="dn" type="button" data-move="' + s.seq + '" data-dir="1" aria-label="下に移動" title="1つ下へ"' + (idx === todoRows.length - 1 ? ' disabled' : '') + '>↓</button>' +
+          '<button class="ab" type="button" data-abs="' + s.seq + '" data-absval="1" aria-label="不在にして同じエリアの最後へ回す" title="不在（後回し）">不在</button>';
       return '<div class="row' + (kind === 'abs' ? ' absent' : '') + '" data-seq="' + s.seq + '">' +
         '<button class="num tap' + ncls + '" type="button" data-no="' + esc(p0.no) + '"' + nbg +
           ' aria-label="荷物' + esc(p0.no) +
@@ -4249,12 +4316,15 @@
           '<span class="ord">' + ord + '</span></div>' +
         '<div class="rcol">' + nbBtnHtml(s) + '<div class="nos">' + nos(s, 1) + '</div></div></div>';
     };
-    let html = normRows.map((s, idx) => rowOf(s, idx, 'todo')).join('');
-    if (absRows.length){
-      html += '<div class="abssec">🚪 不在（後回し） <b>' + absRows.length + '</b>件' +
-        '<span style="font-weight:700;color:#b45309">　未配達の一番最後に回します</span></div>' +
-        absRows.map((s, i) => rowOf(s, normRows.length + i, 'abs')).join('');
-    }
+    let html = '';
+    todoRows.forEach((s, idx) => {
+      const abs = isAbsent(current.id, s);
+      // 不在の折り返し（同じエリアの残りの最後）だと分かるよう、色付きの細い見出しを1本入れる
+      if (abs && !isAbsent(current.id, todoRows[idx - 1])){
+        html += '<div class="abssec">🚪 不在（このエリアの最後に回します）</div>';
+      }
+      html += rowOf(s, idx, abs ? 'abs' : 'todo');
+    });
     if (!todoRows.length){
       html += '<div class="listempty">' + (view.activeN ? '🎉 全件配達完了！' : 'このコースに荷物はありません') + '</div>';
     }
@@ -4615,7 +4685,7 @@
           '<div class="t1">' + esc(compSummary(stop)) + origBadgesStop(stop) + '</div>' +
           '<div class="t2">荷物番号 ' + esc(noLabel) + '　' + pieces(stop) + '件' + (stop.parcels.length > 1 ? '（同住所）' : '') +
             (stop.skip ? '　<span style="color:#b91c1c;font-weight:800">スキップ（荷物なし）</span>' : '') +
-            (absNow ? '　<span style="color:#b45309;font-weight:800">🚪 不在（後回し）</span>' : '') +
+            (absNow ? '　<span style="color:#b45309;font-weight:800">🚪 不在（同じエリアの最後に回し）</span>' : '') +
             (srcs.length ? '　<span style="color:#6d28d9;font-weight:800">🤝 助っ人（' +
               esc(srcs.map(srcName).join('・')) + 'から）</span>' : '') + '</div>' +
         '</div>' +
@@ -4718,16 +4788,11 @@
       const order = view.stops.filter(s => !s.skip && !isDone(current.id, s));
       const at = Math.max(0, order.findIndex(s => s === stop));
       const toOn = !isAbsent(current.id, stop);
-      if (toOn && isDone(current.id, stop)) toggleDone(current.id, stop);
-      setAbsent(current.id, stop, toOn);
-      toast(toOn ? '🚪 ' + compSummary(stop) + ' を不在にしました（未配達の一番最後に回します）'
-                 : '↩ ' + compSummary(stop) + ' を不在から戻しました');
-      draw(current, {fit:false});
-      fit();                                   // 残りの未配達（不在含む）にズーム
+      const r = absentByButton(stop, toOn);
+      if (!r || r.same) return;
       // 飛ばしたら、まだ残っている次の荷物のシートへ（戻したときは同じ現場のまま）
       if (toOn && advanceAfter(stop, at)) return;
       openSheet(stop.seq);
-      try { if (navigator.vibrate) navigator.vibrate(toOn ? 18 : 10); } catch(e){}
     });
     const db = $('#sheet [data-done]');
     db.addEventListener('click', () => {
@@ -5384,7 +5449,7 @@
     document.addEventListener('pointercancel', endDrag);
   })();
 
-  // swipe a row: 右→左 = 🚪 不在（後回し。未配達の一番最後へ。不在中の行なら ↩ 戻す）,
+  // swipe a row: 右→左 = 🚪 不在（後回し。同じエリアの最後へ。不在中の行なら ↩ 戻す）,
   // 左→右 = ✅ 配達完了（従来どおり）。行の後ろに隠れたラベルが、行がスライドした分だけ出てくる。
   // 縦スクロール（|dy| > |dx|）やボタンのタップには渡さない。しきい値を超えて離すと発動。
   (function(){
@@ -5395,7 +5460,7 @@
       const d = document.createElement('div');
       d.className = 'swlab ' + (dir > 0 ? 'right done' : 'left');
       d.innerHTML = dir > 0 ? '<span class="ic">✅</span>配達完了'
-        : (abs ? '<span class="ic">↩</span>不在を戻す' : '<span class="ic">🚪</span>不在（一番最後へ）');
+        : (abs ? '<span class="ic">↩</span>不在を戻す' : '<span class="ic">🚪</span>不在（エリアの最後へ）');
       return d;
     }
     function drop(){
